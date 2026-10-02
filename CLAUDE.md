@@ -1,0 +1,290 @@
+# Glassbox
+
+A static museum website about how AI works, for the TSA Webmaster event. The full plan is in `Glassbox — Implementation Plan.md`. Read it before changing anything.
+
+## Rules
+
+- Plain HTML, CSS and JS modules. No framework, no build step, no npm packages. Outside code, loaded from CDNs with exact versions: `@supabase/supabase-js` (only in `js/supabase.js`), `three` (in `js/museum/` and `plaques.html`), and TensorFlow.js + MobileNet + knn-classifier (only in `js/widgets/trainer-lab.js`, loaded when a Lab station opens). Both are listed on the Visitor Desk, as the TSA rules require.
+- The home page (`index.html`) is a walkable 3D museum (click to walk). Clicking an exhibit opens that room as a glass panel over the 3D view. `classic.html` is the same museum without 3D.
+- Rooms are data. A room is one JSON file in `data/rooms/`. Widgets read their content from the room file.
+- Everything except field trips works with no backend.
+- Each widget file stays under about 300 lines.
+- Colors come only from `css/tokens.css` variables. Identity: a grand classical marble palace (veined stone and ivory marble for reading, dark walnut chrome, antique gold trim, jewel-toned wings: emerald, sapphire, garnet). Type: Cinzel for carved inscriptions (wordmark, wing names, room titles), Libre Caslon Text for reading, Libre Franklin for small UI controls. All three are Google Fonts under the SIL Open Font License. Ornament comes from rules, frames and engraved type, drawn with CSS gradients only. Keep text short and visual.
+- Sentence case everywhere. No all-caps labels, no `→` on buttons, no middle-dot meta strings, no emoji.
+- Motion: only the five moments in the plan. All motion is off when `html[data-calm]` is set or the visitor prefers reduced motion (`css/site.css` handles both via `--motion`).
+- Every page works at 360px wide with no horizontal scroll, has visible keyboard focus, and has no console errors.
+- Git: one branch per feature (`feat/...`), commit when the feature works, push the branch. End commit messages with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+
+## Run and check
+
+```bash
+python3 -m http.server 8000          # then open http://localhost:8000
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+  --window-size=1440,1600 --screenshot=/tmp/shot.png "http://localhost:8000/room.html?id=I.4"
+```
+
+Use a port of your own if 8000 is taken. Look at your screenshots (desktop 1440 wide and phone 390 wide) before you commit.
+
+**Disk space:** this Mac has little free disk, and each Chrome `--user-data-dir` profile is tens of MB. Reuse **one** profile folder for all your screenshots, for example `/private/tmp/claude-501/<your-task>/chrome`; don't make a new random one per run. Delete it, along with any repo copies or tar exports you made, before you finish. Stop any local server or headless Chrome you started. Check `df -h /` before long test batches, and stop if less than 5 GB is free.
+
+## Files
+
+| File | Owns |
+| --- | --- |
+| `css/tokens.css` | Colors, fonts, type scale, spacing, wing color switch (`[data-wing="1"]` sets `--wing`) |
+| `css/site.css` | Header, footer, layout, buttons, signs, wall text, plinth, quiz, ticket, card, motion |
+| `js/shell.js` | Header, footer, Calm Mode, Read Aloud, fade-up observer, helpers `h()`, `getJSON()`, `speak()`, `isCalm()`, `toast()` |
+| `js/progress.js` | All saved progress, ranks, save codes, Curator Key |
+| `js/room.js` | Room and escape room template; loads `js/widgets/<type>.js` |
+| `js/supabase.js` | The only file that talks to the backend |
+| `data/museum.json` | Wings, room order, short titles and hooks for every room |
+| `data/rooms/<id>.json` | One room each: `I.1` to `III.6`, escapes `I.E`, `II.E`, `III.E` |
+| `data/questions.json` | Freeplay bank: `[{ "room": "I.4", "q", "options": [], "answer": 0, "why" }]` |
+| `data/failures.json` | Hall of Failures: `[{ "year", "title", "what", "lesson", "source" }]` |
+| `img/map/`, `img/rooms/`, `img/objects/`, `img/cards/` | WebP renders, 400 KB max each |
+
+## Page boilerplate
+
+Every page uses this head and body shape. `shell.js` fills `header[data-shell]` and `footer[data-shell]`.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page name · Glassbox</title>
+  <meta name="description" content="...">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:ital,wght@0,300..900;1,400..700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/shell.js"></script>
+</head>
+<body data-page="lobby">
+  <header data-shell></header>
+  <main id="main">...</main>
+  <footer data-shell></footer>
+  <script type="module" src="js/your-page.js"></script>
+</body>
+</html>
+```
+
+`data-page` values: `lobby`, `wing`, `room`, `passport`, `freeplay`, `certificate`, `join`, `trip`, `desk`. Page-specific CSS goes in `css/pages/<page>.css`; page scripts in `js/pages/<page>.js`.
+
+## Progress API (`js/progress.js`)
+
+```js
+import * as P from './progress.js';
+P.state()                    // { rooms: { "I.4": { done, predict, check, at } }, cards: [], xp, notes: [], latches: [] }
+P.isDone(id)                 // true for finished rooms (always true with the Curator Key)
+P.completeRoom(id, { predictCorrect, checkCorrect }) // returns { xp, total, firstTime }
+P.completeEscape(wing)       // opens that wing's latch on the Black Box
+P.latches()                  // e.g. [1, 3]
+P.earnCard(roomId) / P.cards()
+P.addNote(text) / P.notes()
+P.rank()                     // { name, xp, next, progress }  progress is 0..1
+P.punches(wing)              // finished room ids in that wing
+P.isCurator()                // ?key=curator in any URL turns this on for the session's browser
+P.exportCode() / P.importCode(code)   // both async
+P.reset()
+P.onChange(fn)               // called after any save
+```
+
+## Room file
+
+```json
+{
+  "id": "I.4",
+  "wing": 1,
+  "title": "How chatbots write",
+  "render": "img/rooms/I.4.webp",
+  "wallColor": "#d9d2c4",
+  "hook": "How does a chatbot decide what to say next?",
+  "predict": { "q": "...", "options": ["...", "..."], "answer": 1 },
+  "wallText": ["Paragraph one.", "Paragraph two."],
+  "widget": { "type": "sliders", "config": {} },
+  "check": { "q": "...", "options": ["..."], "answer": 1, "why": "..." },
+  "card": { "title": "Temperature", "back": "One or two sentences to remember." },
+  "sources": [{ "title": "...", "publisher": "...", "url": "https://...", "year": 2024 }]
+}
+```
+
+`render` and `wallColor` are optional; the page falls back to the wing color. Escape rooms use `"type": "escape"` and replace `predict`, `widget` and `check` with:
+
+```json
+"puzzles": [
+  { "title": "Puzzle title", "clue": "What to do", "digit": 4, "widget": { "type": "sorter", "config": {} } }
+],
+"lock": { "prompt": "Enter the three digits you found." }
+```
+
+Each solved puzzle reveals its digit; the three digits in order open the lock and the wing's latch.
+
+## Widget contract
+
+Each widget is `js/widgets/<type>.js` with one default export:
+
+```js
+export default function mount(el, config, ctx) {
+  // el: an empty <div> to render into
+  // config: the room's widget.config
+  // ctx.complete({ success: true, score: 3, total: 4 })  call once when the visitor finishes
+  // ctx.calm: true when motion should be off
+  // ctx.wing: 1 | 2 | 3
+  return () => {};  // optional cleanup
+}
+```
+
+Widgets must work with mouse, touch and keyboard (anything draggable also works by tap-to-select then tap-to-place), and style themselves with classes prefixed by the widget name (`.sorter-...`) in `css/widgets.css`, one section per widget.
+
+### `sliders`
+
+```json
+{
+  "task": "Find a temperature where the reply stays on topic but stops repeating itself.",
+  "model": "softmax | neuron | sum | stages",
+  "knobs": [{ "id": "temperature", "label": "Temperature", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "" }],
+  "goal": { "knob": "temperature", "min": 0.6, "max": 1.2 },
+  "...model fields below"
+}
+```
+
+- `softmax` (I.4): `"context": "The museum was quiet until the"`, `"tokens": [{ "text": "alarm", "logit": 3.1 }]`. Show live probability bars for the given temperature and a "Write the next word" button that samples a word.
+- `neuron` (I.3): knobs are input weights plus one with `"id": "bias"`; `"inputs": [{ "id": "w1", "label": "It has fur", "value": 1 }]`, `"threshold": 0`, `"labels": { "on": "Cat", "off": "Not a cat" }`. Show the weighted sum and whether the neuron fires.
+- `sum` (III.2, III.5): `"outputs": [{ "label": "Energy per day", "unit": "Wh", "terms": [{ "knob": "prompts", "times": 0.3 }], "compare": [{ "per": 12, "label": "phone charges" }] }]`. Each output is the sum of knob × times.
+- `stages` (I.5): one knob; `"stages": [{ "at": 0, "title": "...", "text": "...", "image": "img/..." }]` shows the stage with the highest `at` not above the knob value.
+
+Without a `goal`, the widget completes once every knob has been moved and the visitor presses "I'm done exploring".
+
+### `sorter`
+
+```json
+{
+  "task": "Sort each card into the right bin.",
+  "bins": [{ "id": "ai", "label": "Uses AI" }, { "id": "no", "label": "Doesn't" }],
+  "cards": [{ "id": "c1", "text": "Spam filter", "image": "img/... (optional)", "bin": "ai", "why": "..." }]
+}
+```
+
+Visitor places every card, presses "Check my sort", sees right and wrong with each card's `why`. Completes with score = cards placed correctly.
+
+### `casefile`
+
+```json
+{
+  "task": "Flag every item that's made up.",
+  "flagLabel": "Made up",
+  "items": [{ "id": "a", "kind": "quote | citation | post | image | chat | text", "title": "...", "body": "...", "meta": "optional small print", "image": "optional", "flag": true, "why": "..." }]
+}
+```
+
+Visitor opens items, flags some, presses "Close the case", sees what they got right. Score = items judged correctly.
+
+### `story`
+
+```json
+{
+  "start": "s1",
+  "scenes": {
+    "s1": { "speaker": "optional", "text": "...", "choices": [{ "text": "...", "to": "s2" }] },
+    "end-good": { "text": "...", "ending": "good", "title": "..." }
+  }
+}
+```
+
+`ending` is `good`, `mixed` or `bad`. Reaching any ending completes with `success: ending === "good"`. Offer "Try again" on non-good endings.
+
+### `builder`
+
+```json
+{
+  "task": "Write a prompt that gets study help without getting the answer.",
+  "fields": [{ "id": "prompt", "label": "Your prompt", "type": "textarea | text | select", "options": [], "placeholder": "..." }],
+  "rules": [{ "field": "prompt", "test": "minWords | maxWords | includesAny | excludesAll | regex | filled", "value": 12, "pass": "What's good", "hint": "How to fix it" }],
+  "passAt": 3,
+  "example": "An example answer shown after passing"
+}
+```
+
+"Check" shows every rule as met or not with its text. Completes when at least `passAt` rules pass (default: all).
+
+## The Lab, Tool Gallery, achievements (added 2026-11-30)
+
+**The Lab** is a second floor reached by a grand staircase from the rotunda. Its stations are `L.1`–`L.5` (`data/museum.json` → `lab`), wing number `4` (amethyst, `--wing-4`, `[data-wing="4"]`). Station files are `data/lab/L.<n>.json` and use the room file shape, so the room panel runs them unchanged (`glassbox:open` with `{ id: "L.3" }`; panel.js loads `data/lab/` for ids starting with `L.`). Every model trains in the visitor's browser. Nothing is uploaded.
+
+| Station | Widget type | Owner |
+| --- | --- | --- |
+| L.1 Teach a camera | `trainer` (webcam or drawing pad → MobileNet features → k-nearest neighbors, TensorFlow.js) | vision agent |
+| L.2 Break it on purpose | `trainer` with `"mode": "bias"` | vision agent |
+| L.3 Ghostwriter | `textgen` (word-level Markov model trained on the visitor's text, with temperature) | text agent |
+| L.4 One neuron, learning | `perceptron` (click points, train with gradient descent) | text agent |
+| L.5 The feed | `feed` (rate items, collaborative filtering recommends the next one) | text agent |
+
+**Tool Gallery** (`II.T`, in Wing II) is `data/rooms/II.T.json`, a room file whose widget type is `gallery`, with content from `data/tools.json`.
+
+**Achievements**: `js/achievements.js` owns definitions, unlocks, tiers and secret badges. Storage key `glassbox.achievements`. It listens to:
+- `P.onChange` (progress), `glassbox:open` / `glassbox:close` (room panel), `glassbox:settings`, and `museumNav.onArrive` when present.
+- `glassbox:answer` `{ room, correct, source: "room" | "freeplay" }`, dispatched by panel.js and freeplay.js.
+- `glassbox:secret` `{ id }`, dispatched by hidden clickables in the 3D museum. Secret ids: `oculus` (click the light beam in the rotunda), `hidden-duck` (a small rubber duck hidden in the Reading Room), `big-gear` (click the large gear in the Hall of Machines 3 times), `gavel` (click the judge's gavel in the Hall of Justice), `lab-window` (click the window at the top of the Lab stairs).
+- `glassbox:train` `{ station, examples }`, dispatched by Lab widgets when a model is trained.
+Unlocks dispatch `glassbox:achievement` `{ id, tier }`.
+
+## Lessons: Learn step in every exhibit (added 2026-11-30)
+
+Each room panel runs **Guess → Learn → Try it → Check → Reward**. The Guess is the room's `predict`, one tap. **Learn** has three tabs: **Read** (illustrated article), **Watch** (one YouTube video) and **Comic** (a short story drawn in SVG). Lessons live in `data/learn/<id>.json`, one per room (`I.1`–`III.6`, `II.T`, `L.1`–`L.5`); escape rooms have none. The engine is in `js/learn/lesson.js`, `article.js`, `video.js` and `comic.js`, with `css/learn.css`. The panel shows the Learn step only when the lesson file exists.
+
+```json
+{
+  "id": "I.4",
+  "article": {
+    "title": "How a chatbot picks its next word",
+    "minutes": 3,
+    "sections": [
+      { "heading": "One word at a time", "body": ["Short paragraph.", "Short paragraph."], "figure": { "type": "bars", "label": "Chances for the next word", "bars": [{ "label": "alarm", "value": 0.42 }] } }
+    ],
+    "terms": [{ "term": "token", "def": "A word or piece of a word the model reads and writes." }],
+    "deeper": [{ "heading": "Why temperature exists", "body": ["..."] }]
+  },
+  "video": {
+    "youtube": "VIDEO_ID", "title": "Exact video title", "channel": "Channel name",
+    "start": 0, "end": 0, "minutes": 6,
+    "watchFor": ["One thing to notice", "Another"],
+    "summary": "Three or four sentences covering what the video teaches, for when YouTube is blocked."
+  },
+  "comic": {
+    "title": "The essay that wrote itself",
+    "panels": [
+      {
+        "scene": "classroom",
+        "cast": [{ "who": "maya", "mood": "confused", "side": "left" }, { "who": "bot", "mood": "happy", "side": "right" }],
+        "say": [{ "who": "maya", "text": "Twenty words or fewer." }, { "who": "bot", "text": "..." }],
+        "caption": "Optional narrator line."
+      }
+    ]
+  },
+  "sources": [{ "title": "...", "publisher": "...", "url": "https://...", "year": 2024 }]
+}
+```
+
+- **Article sections:** 3–5 per article, about 250–350 words in total in the core, and `deeper` is about 150–250 words. Paragraphs stay short. Terms are matched case-insensitively in the body text and become tappable definitions.
+- **Figure types:**
+
+  | Type | Shape | Use it for |
+  | --- | --- | --- |
+  | `steps` | `{ items: [] }` | Only a true sequence |
+  | `bars` | `{ label, bars: [{ label, value 0..1 }] }` | Chances or amounts |
+  | `compare` | `{ left: { title, points: [] }, right: { title, points: [] } }` | Two things side by side |
+  | `flow` | `{ nodes: ["Input", "Model", "Output"] }` | A process from start to end |
+  | `callout` | `{ text }` | One key idea |
+  | `example` | `{ prompt, response, note }` | A chat exchange, as chat bubbles |
+
+- **Video:** it must be a real, verified YouTube video. Check it with `curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json"`, which must return its title and channel. Use a trusted educational channel with content suitable for grades 9–12, ideally under 10 minutes, or set `start`/`end` to the relevant part. It is embedded with `youtube-nocookie.com` and loads only after a click.
+- **Comic:**
+  - 4–6 panels. Each speech bubble is 20 words or fewer.
+  - Cast `who`: `maya`, `leo` (students), `bot` (a chatbot character), `teacher`, `parent`.
+  - `mood`: `happy`, `confused`, `thinking`, `surprised`, `worried`, `proud`.
+  - `scene`: `classroom`, `bedroom`, `library`, `lab`, `courtroom`, `phone`, `kitchen`, `museum`.
+  - Comics are original stories that teach the room's idea through a school-life situation.
+- **Events:** when a tab is opened the panel dispatches `glassbox:learn` `{ room, format }`, which achievements can use.

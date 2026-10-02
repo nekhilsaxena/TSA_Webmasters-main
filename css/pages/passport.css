@@ -1,0 +1,169 @@
+/* Passport: the visitor's museum ticket, rank, card wall, notebook and desk */
+
+.pp-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  gap: var(--s-7);
+  align-items: center;
+  padding-block: var(--s-8) 0;
+}
+.pp-intro { display: grid; gap: var(--s-5); justify-items: start; }
+.pp-curator { font-size: var(--t-sm); }
+
+main [hidden] { display: none !important; }
+
+/* Rank: a brass plate with the ladder underneath */
+.pp-rank {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  background: var(--paper-lift);
+  border-radius: var(--r-paper);
+  box-shadow: var(--shadow-plinth);
+}
+.pp-rank__name { font-family: var(--font-sign); font-size: var(--t-3xl); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; }
+.pp-rank__xp { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.pp-rank__bar { height: 6px; margin-top: var(--s-2); background: var(--paper-deep); border-radius: 3px; overflow: hidden; }
+.pp-rank__bar span { display: block; height: 100%; background: var(--lamp); }
+
+.pp-section { padding-block: var(--s-8) 0; }
+.pp-section .subhead { margin-bottom: var(--s-3); }
+.pp-sub { color: var(--ink-soft); max-width: var(--measure); margin-bottom: var(--s-5); }
+/* Heading on the left, its one action on the right */
+.pp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-3) var(--s-5); margin-bottom: var(--s-5); }
+.pp-head .pp-sub { margin-bottom: 0; }
+
+/* Tickets: three across on wide screens, one per row below 960px (never two plus an orphan) */
+.pp-tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.pp-ticket .ticket__main { border-top: 6px solid var(--wing); }
+.pp-ticket__wing { font-weight: 700; font-size: var(--t-sm); color: var(--wing); }
+.pp-ticket__wing a { text-decoration: none; }
+.pp-ticket__wing a:hover { text-decoration: underline; }
+.pp-ticket__count { font-family: var(--font-sign); font-size: var(--t-lg); font-weight: 900; letter-spacing: -0.025em; margin-top: var(--s-1); }
+.pp-ticket .punches { gap: 0.3125rem; } /* one row at normal sizes; wraps only when a large text size needs it */
+.pp-ticket .punch { flex: none; }
+.pp-ticket .punch a { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; color: inherit; text-decoration: none; }
+.pp-ticket__stub { gap: var(--s-1); border-top: 6px solid var(--wing); align-content: center; }
+.pp-ticket__stub .punch { width: 2.25rem; height: 2.25rem; font-size: var(--t-xs); }
+.pp-ticket__latch { font-weight: 700; font-size: var(--t-sm); margin-top: var(--s-1); color: inherit; text-underline-offset: 0.2em; }
+
+/* Card wall: one row per wing, the wing number painted on the wall beside it */
+.pp-wall { display: grid; gap: var(--s-6); }
+.pp-cardrow { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+.pp-cardrow__label {
+  padding-top: var(--s-2);
+  border-top: 3px solid var(--wing);
+  font-weight: 700; font-size: var(--t-sm); color: var(--wing);
+}
+.pp-cardrow__list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.pp-card { display: block; max-width: none; text-decoration: none; color: inherit; border-radius: var(--r-paper); }
+.pp-card .gcard__face--front { padding: var(--s-2); gap: var(--s-1); }
+.pp-card .gcard__id { font-size: 0.6875rem; }
+.pp-card__title { font-size: var(--t-sm); line-height: 1.2; }
+.pp-card[data-earned="no"] .gcard__face--back {
+  box-shadow: inset 0 0 0 6px var(--wing), inset 0 0 0 7px color-mix(in srgb, var(--paper-lift) 40%, transparent), var(--shadow-lift);
+  opacity: 0.88;
+}
+.pp-card__num { font-weight: 800; font-size: var(--t-base); letter-spacing: -0.01em; }
+a.pp-card:hover .gcard__face--front { box-shadow: 0 0 0 2px var(--wing), var(--shadow-lift); }
+
+/* Plaques: the case is only as wide as what it holds */
+.pp-plaques .ach-case { width: fit-content; max-width: 100%; gap: var(--s-4); padding: var(--s-4) var(--s-5); }
+
+/* Notebook: notes run in columns so a long notebook stays short */
+.pp-notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0 var(--s-6); margin: 0; padding: 0; list-style: none; }
+.pp-notes li { display: grid; gap: var(--s-1); padding-block: var(--s-3); border-top: 1px solid var(--rule); }
+.pp-notes__text { font-family: var(--font-wall); font-size: var(--t-md); font-weight: 500; line-height: 1.45; }
+.pp-notes__empty { font-family: var(--font-wall); color: var(--ink-soft); max-width: var(--measure); }
+
+/* Desk: certificate, save code, start over side by side under one rule */
+.pp-desk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); align-items: start; }
+.pp-desk__block { display: grid; gap: var(--s-3); align-content: start; justify-items: start; padding-top: var(--s-5); border-top: 1px solid var(--gold-line); }
+.pp-desk__block .subhead { margin-bottom: 0; }
+.pp-desk__block > p { max-width: 40ch; color: var(--ink-soft); }
+.pp-desk__block > .btn-row { margin-top: var(--s-1); }
+.pp-desk__block > textarea { justify-self: stretch; }
+.pp-code { font-family: var(--font-sign); font-size: var(--t-sm); word-break: break-all; min-height: 4.5rem; resize: vertical; }
+.pp-load { justify-self: stretch; margin-top: var(--s-2); }
+.pp-load summary { cursor: pointer; font-family: var(--font-sign); font-size: var(--t-sm); font-weight: 600; color: var(--ink-soft); padding-block: var(--s-1); }
+.pp-load[open] summary { margin-bottom: var(--s-3); }
+.pp-load .btn-row { margin-top: var(--s-3); }
+.pp-load [role="status"]:not(:empty) { margin-top: var(--s-2); }
+.pp-reset { justify-self: start; border-color: var(--wrong); color: var(--wrong); }
+
+@media (max-width: 1180px) {
+  /* Tighter tickets so six punches always fit beside the stub */
+  .pp-tickets { gap: var(--s-4); }
+  .pp-ticket { --stub: 6.25rem; }
+  .pp-ticket .ticket__main { padding-inline: var(--s-5) var(--s-3); }
+  .pp-ticket .punch { width: 1.5rem; height: 1.5rem; }
+  .pp-ticket .punches { gap: 0.25rem; }
+}
+@media (max-width: 960px) {
+  .pp-top { grid-template-columns: 1fr; align-items: start; gap: var(--s-6); }
+  .pp-rank { max-width: 28rem; }
+  .pp-tickets { grid-template-columns: minmax(0, 1fr); }
+  .pp-ticket { --stub: 7.5rem; }
+  .pp-ticket .punch { width: 1.75rem; height: 1.75rem; }
+  .pp-cardrow__list { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-2); }
+  .pp-desk { grid-template-columns: 1fr; gap: var(--s-5); }
+}
+@media (max-width: 720px) {
+  /* Phones: each wing's seven cards sit in one swipeable row instead of 3 + 3 + 1 */
+  .pp-wall { gap: var(--s-5); }
+  .pp-cardrow { grid-template-columns: 1fr; gap: var(--s-3); }
+  .pp-cardrow__label { padding-top: var(--s-1); }
+  .pp-cardrow__list {
+    display: flex; gap: var(--s-3);
+    margin-inline: calc(var(--gutter) * -1); padding: var(--s-1) var(--gutter) var(--s-4);
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin; scrollbar-color: var(--gold-line) transparent;
+  }
+  .pp-cardrow__list > li { flex: 0 0 6.75rem; scroll-snap-align: start; }
+  .pp-card .gcard__glyph { font-size: 1.5rem; }
+  /* Plaques: an even grid of four across */
+  .pp-plaques .ach-case { width: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr)); gap: var(--s-4) var(--s-2); padding: var(--s-4); }
+}
+@media (max-width: 420px) {
+  .pp-ticket { --stub: 6.25rem; }
+  .pp-ticket .ticket__main { padding-inline: var(--s-5) var(--s-3); }
+  .pp-ticket .punch { width: 1.5rem; height: 1.5rem; }
+  .pp-ticket .punches { gap: 0.25rem; }
+}
+
+/* ---------- Palace finish ---------- */
+/* Rank: a marble tablet in a gilt frame, the rank cut in Cinzel */
+.pp-rank { background: var(--veins), var(--paper-lift); border-radius: var(--r-paper); box-shadow: var(--frame-gilt), var(--shadow-plinth); padding: var(--s-5); }
+.pp-rank__name { font-family: var(--font-carve); font-size: clamp(2rem, 1.4rem + 1.6vw, 2.625rem); font-weight: 700; letter-spacing: 0.04em; line-height: 1; text-shadow: 0 1px 0 rgba(255, 250, 240, 0.8); }
+.pp-rank__xp { font-family: var(--font-sign); font-weight: 600; color: var(--gold-ink); }
+.pp-rank__bar { height: 5px; border-radius: 0; background: var(--paper-deep); box-shadow: inset 0 0 0 1px var(--rule); }
+.pp-rank__bar span { background: linear-gradient(90deg, #A4823A, var(--lamp), #E4CA88); }
+.pp-rank__ladder { justify-content: space-between; gap: var(--s-1) var(--s-2); border-top: 3px double var(--gold-line); font-family: var(--font-carve); letter-spacing: 0.03em; }
+.pp-rank__ladder li[aria-current] { box-shadow: inset 0 -1px 0 var(--gold-ink); color: var(--gold-ink); }
+/* Admission tickets: a jewel band, an engraved count, a perforated stub */
+.pp-ticket .ticket__main, .pp-ticket__stub { border-top: 0; }
+.pp-ticket { background: linear-gradient(180deg, var(--wing) 0 8px, transparent 8px), repeating-linear-gradient(135deg, transparent 0 5px, rgba(110, 80, 22, 0.035) 5px 6px), radial-gradient(ellipse at 30% 20%, #F6F1E6, var(--paper-lift) 70%); }
+.pp-ticket .ticket__main { padding-top: var(--s-6); }
+.pp-ticket__wing { font-family: var(--font-carve); font-weight: 700; letter-spacing: 0.04em; color: var(--wing-text); }
+.pp-ticket__count { font-family: var(--font-wall); font-weight: 700; font-size: var(--t-md); letter-spacing: 0; text-wrap: balance; }
+.pp-ticket__stub { padding: var(--s-6) calc(var(--s-2) + 10px) var(--s-4) var(--s-2); }
+.pp-ticket__stub a { display: block; max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; }
+.pp-ticket__latch { font-family: var(--font-sign); font-weight: 600; font-size: var(--t-xs); }
+.pp-ticket__stub a { font-size: var(--t-xs); font-style: italic; }
+/* Card wall: gilt-edged plates on a walnut rail */
+.pp-cardrow__label { border-top: 1px solid var(--wing); box-shadow: 0 -4px 0 -3px var(--gold); font-family: var(--font-carve); letter-spacing: 0.05em; color: var(--wing-text); }
+.pp-card__title { font-size: 0.8125rem; letter-spacing: 0.02em; }
+.pp-card__num { font-family: var(--font-carve); font-weight: 700; letter-spacing: 0.03em; }
+.pp-card[data-earned="no"] .gcard__face--back { box-shadow: inset 0 0 0 4px var(--walnut-deep), inset 0 0 0 5px var(--gold-line), var(--shadow-lift); opacity: 0.85; }
+a.pp-card:hover .gcard__face--front { box-shadow: inset 0 0 0 3px var(--paper-lift), inset 0 0 0 4px var(--gold), 0 0 0 2px var(--gold), var(--shadow-lift); }
+.pp-notes__text { font-weight: 400; font-style: italic; }
+
+/* ---------- Phones: thumb-sized punches and fields ---------- */
+@media (max-width: 720px), (pointer: coarse) {
+  /* Each punch is a link to its room: 44px circles, wrapping to a second row beside the stub */
+  .pp-ticket .punches { flex-wrap: wrap; gap: var(--s-2); }
+  .pp-ticket .punch { width: calc(2.75rem + 2px); height: calc(2.75rem + 2px); font-size: var(--t-xs); } /* the link inside is 44px */
+  .pp-ticket__stub a { display: grid; place-items: center; min-height: 2.75rem; }
+  .pp-code { font-size: max(1rem, 16px); }
+}

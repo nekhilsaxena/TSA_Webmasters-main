@@ -1,0 +1,11 @@
+/* Room page: the glass panel (css/panel.css) centered over the room's render.
+   Falls back to the wing color when a room has no render. */
+body[data-page="room"] {
+  background: var(--wing) var(--room-render, none) center / cover no-repeat fixed;
+}
+body[data-page="room"] #main {
+  padding: clamp(0.75rem, 3vw, 2.5rem) var(--gutter);
+}
+@media (max-width: 720px) {
+  body[data-page="room"] #main { padding: var(--s-3) max(var(--s-3), env(safe-area-inset-right)) var(--s-3) max(var(--s-3), env(safe-area-inset-left)); }
+}

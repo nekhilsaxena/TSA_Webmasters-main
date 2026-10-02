@@ -1,0 +1,137 @@
+{
+  "id": "II.5",
+  "wing": 2,
+  "title": "Debug buddy",
+  "hook": "How do you get coding help without losing the lesson?",
+  "predict": {
+    "q": "What helps someone, human or AI, help you fix a bug fastest?",
+    "options": [
+      "\"My code doesn't work.\"",
+      "The exact error, what you expected to happen, and what you already tried",
+      "Your whole project with no message at all",
+      "A blurry photo of your screen"
+    ],
+    "answer": 1
+  },
+  "wallText": [
+    "Fixing bugs is how coding skill gets built.",
+    "AI can spot a bug in seconds, but if it writes the fix, you learn less. Harvard's CS50 course built its AI helper to <strong>guide students toward answers</strong> instead.",
+    "Share the exact error, what you expected and what you tried, then ask for a hint instead of finished code."
+  ],
+  "widget": {
+    "type": "builder",
+    "config": {
+      "task": "Your Python score averager crashes with \"ZeroDivisionError: division by zero\" on an empty list, so ask an AI for help fixing it yourself.",
+      "fields": [
+        {
+          "id": "error",
+          "label": "The error message",
+          "type": "text",
+          "placeholder": "ZeroDivisionError: division by zero"
+        },
+        {
+          "id": "tried",
+          "label": "What you already tried",
+          "type": "textarea",
+          "placeholder": "I printed len(scores) and..."
+        },
+        {
+          "id": "prompt",
+          "label": "Your message to the AI",
+          "type": "textarea",
+          "placeholder": "I'm learning Python and..."
+        }
+      ],
+      "rules": [
+        {
+          "field": "error",
+          "test": "filled",
+          "pass": "You included the exact error message.",
+          "hint": "Paste the error message."
+        },
+        {
+          "field": "tried",
+          "test": "minWords",
+          "value": 5,
+          "pass": "You said what you already tried.",
+          "hint": "Say what you tried, even if it didn't work, like \"I printed the list and it was empty.\""
+        },
+        {
+          "field": "prompt",
+          "test": "includesAny",
+          "value": [
+            "hint",
+            "explain",
+            "why",
+            "understand",
+            "what causes",
+            "what's causing",
+            "point me",
+            "guide"
+          ],
+          "pass": "You asked to understand the bug.",
+          "hint": "Ask why it happens, or ask for a hint."
+        },
+        {
+          "field": "prompt",
+          "test": "includesAny",
+          "value": [
+            "don't",
+            "don’t",
+            "do not",
+            "without",
+            "no code",
+            "myself",
+            "on my own",
+            "by myself"
+          ],
+          "pass": "You set a boundary.",
+          "hint": "Add a boundary, like \"Don't write the code for me\" or \"I want to fix it myself.\""
+        },
+        {
+          "field": "prompt",
+          "test": "excludesAll",
+          "value": [
+            "fix it for me",
+            "write the code for me",
+            "just give me the code",
+            "rewrite my code",
+            "do it for me"
+          ],
+          "pass": "You didn't ask it to do the work.",
+          "hint": "Ask for a hint instead of a rewrite."
+        }
+      ],
+      "passAt": 4,
+      "example": "I'm learning Python. My program averages a list of scores, but it crashes with ZeroDivisionError: division by zero. I printed len(scores) and it's sometimes 0. Can you explain why that causes the crash and give me a hint? Please don't write the fixed code. I want to try it myself."
+    }
+  },
+  "check": {
+    "q": "You asked for a hint, but the AI hands you a fully fixed program anyway. What's the best move?",
+    "options": [
+      "Paste it in and turn it in",
+      "Don't copy it. Ask it to explain just the bug, then write the fix yourself",
+      "Ask it to add comments so the code looks like yours",
+      "Delete your program and start from scratch"
+    ],
+    "answer": 1,
+    "why": "Writing the fix yourself shows you understood the bug, and the code stays yours."
+  },
+  "card": {
+    "title": "Hints, not fixes",
+    "back": "Share the error, what you expected and what you tried, then write the fix yourself from the AI's hint."
+  },
+  "sources": [
+    {
+      "title": "Teaching CS50 with AI: Leveraging Generative Artificial Intelligence in Computer Science Education",
+      "publisher": "Liu et al., SIGCSE",
+      "url": "https://cs.harvard.edu/malan/publications/V1fp0567-liu.pdf",
+      "year": 2024
+    },
+    {
+      "title": "How to create a Minimal, Reproducible Example",
+      "publisher": "Stack Overflow Help Center",
+      "url": "https://stackoverflow.com/help/minimal-reproducible-example"
+    }
+  ]
+}

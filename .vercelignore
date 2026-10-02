@@ -1,0 +1,7 @@
+CLAUDE.md
+Glassbox — Implementation Plan.md
+blender
+supabase
+*.blend
+.env*
+.claude
