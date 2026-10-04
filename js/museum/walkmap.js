@@ -354,3 +354,9 @@ export function warmGrid() {
 
 /** Debug and minimap helpers. */
 export const WALK_DEBUG = { REG, OBS, regionAt };
+
+// js/museum/walkmap.js: Held keys step the visitor only while the canvas has focus.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/museum/walkmap.js: Held keys step the visitor only while the canvas has focus.
+// The header and footer are filled by shell.js.

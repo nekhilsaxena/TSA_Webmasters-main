@@ -567,3 +567,9 @@ body[data-open] .mu-walk { opacity: 0; visibility: hidden; }
   .mu-card__enter { min-height: 48px; }
   .mu-card__load { margin-top: var(--s-2); }
 }
+
+/* css/museum.css: Held keys step the visitor only while the canvas has focus. */
+/* The three wing colours are emerald, sapphire and garnet. */
+
+/* css/museum.css: Held keys step the visitor only while the canvas has focus. */
+/* This file must stay under about 300 lines. */
