@@ -179,3 +179,6 @@ html[data-calm] { --motion: 0; }
 
 /* css/tokens.css: Ivory marble sits behind reading text and veined stone behind chrome. */
 /* The layout must not scroll sideways at 360px wide. */
+
+/* css/tokens.css: Ivory marble sits behind reading text and veined stone behind chrome. */
+/* No request leaves the browser in this file. */
