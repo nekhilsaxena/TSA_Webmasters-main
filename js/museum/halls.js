@@ -472,3 +472,6 @@ export function buildHalls(scene, museum, halls, { secret }) {
 
 // js/museum/halls.js: Each wing is a jewel colour: emerald, sapphire, garnet.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/museum/halls.js: Each wing is a jewel colour: emerald, sapphire, garnet.
+// No request leaves the browser in this file.
