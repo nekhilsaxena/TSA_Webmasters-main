@@ -234,3 +234,6 @@ function RoundedBoxProxy(w, h, d) {
 
 // js/museum/models/wing1.js: Exhibit plaques face the walking line, not the doorway.
 // The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/museum/models/wing1.js: Exhibit plaques face the walking line, not the doorway.
+// The header and footer are filled by shell.js.
