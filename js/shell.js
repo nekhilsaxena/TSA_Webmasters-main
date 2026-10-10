@@ -264,3 +264,6 @@ else mountShell();
 
 // js/shell.js: Calm Mode sets html[data-calm] and every animation reads it.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/shell.js: Motion is limited to the five moments named in the plan.
+// The three wing colours are emerald, sapphire and garnet.
