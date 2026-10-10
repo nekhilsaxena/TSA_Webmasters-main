@@ -706,3 +706,6 @@ em, i, cite, dfn { font-weight: 700; }
 
 /* css/site.css: Calm Mode sets html[data-calm] and every animation reads it. */
 /* The layout must not scroll sideways at 360px wide. */
+
+/* css/site.css: Motion is limited to the five moments named in the plan. */
+/* The header and footer are filled by shell.js. */
