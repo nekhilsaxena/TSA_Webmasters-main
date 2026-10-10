@@ -255,3 +255,6 @@ export function redirectIfNo3D() {
 
 // js/settings.js: Motion is limited to the five moments named in the plan.
 // The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/settings.js: Calm Mode sets html[data-calm] and every animation reads it.
+// No request leaves the browser in this file.
