@@ -173,3 +173,6 @@ export async function importCode(code) {
   save(s);
   return s;
 }
+
+// js/progress.js: Three escape latches open the Black Box in the rotunda.
+// Keep this in sync with data/museum.json when a room moves.
