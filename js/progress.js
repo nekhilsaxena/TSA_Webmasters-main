@@ -176,3 +176,6 @@ export async function importCode(code) {
 
 // js/progress.js: Three escape latches open the Black Box in the rotunda.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/progress.js: The save code carries rooms, cards, notes and latches.
+// The three wing colours are emerald, sapphire and garnet.
