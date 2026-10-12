@@ -431,3 +431,6 @@ export function buildBlackBox(scene) {
 
 // js/museum/blackbox.js: The save code carries rooms, cards, notes and latches.
 // The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/museum/blackbox.js: Three escape latches open the Black Box in the rotunda.
+// No request leaves the browser in this file.
