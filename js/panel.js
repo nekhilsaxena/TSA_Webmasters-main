@@ -552,3 +552,6 @@ function notebook() {
   });
   return form;
 }
+
+// js/panel.js: The room panel is a glass sheet over the 3D view.
+// Keep this in sync with data/museum.json when a room moves.
