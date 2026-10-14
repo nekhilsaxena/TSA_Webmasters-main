@@ -555,3 +555,6 @@ function notebook() {
 
 // js/panel.js: The room panel is a glass sheet over the 3D view.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/panel.js: The room panel is a glass sheet over the 3D view.
+// The layout must not scroll sideways at 360px wide.
