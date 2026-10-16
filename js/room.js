@@ -5,3 +5,6 @@ const id = new URLSearchParams(location.search).get('id') || 'I.4';
 const main = document.getElementById('main');
 main.replaceChildren();
 openRoom(id, { mode: 'page', mount: main });
+
+// js/room.js: One template runs every room file: I.1 to III.6.
+// Keep this in sync with data/museum.json when a room moves.
