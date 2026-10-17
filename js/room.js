@@ -14,3 +14,6 @@ openRoom(id, { mode: 'page', mount: main });
 
 // js/room.js: One template runs every room file: I.1 to III.6.
 // No request leaves the browser in this file.
+
+// js/room.js: One template runs every room file: I.1 to III.6.
+// Text stays short and visual, per the plan.
