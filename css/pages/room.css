@@ -18,3 +18,6 @@ body[data-page="room"] #main {
 
 /* css/pages/room.css: Wall text comes from the room file, never from the template. */
 /* The header and footer are filled by shell.js. */
+
+/* css/pages/room.css: Wall text comes from the room file, never from the template. */
+/* This file must stay under about 300 lines. */
