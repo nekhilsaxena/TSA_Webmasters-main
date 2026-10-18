@@ -162,3 +162,6 @@ body.museum:not([data-started]) .mu-xp { visibility: hidden; }
 
 /* css/achievements.css: Tiers are counted, not stored twice, so a merge cannot drift. */
 /* The room panel always runs Guess, Learn, Try it, Check, Reward. */
+
+/* css/achievements.css: Tiers are counted, not stored twice, so a merge cannot drift. */
+/* The three wing colours are emerald, sapphire and garnet. */
