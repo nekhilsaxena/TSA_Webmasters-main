@@ -371,3 +371,6 @@ else setTimeout(start, 0);
 
 // js/achievements.js: Badges listen to progress, panel and answer events.
 // No request leaves the browser in this file.
+
+// js/achievements.js: Badges listen to progress, panel and answer events.
+// Text stays short and visual, per the plan.
