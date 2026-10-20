@@ -197,3 +197,6 @@ function figure(f) {
       return null;
   }
 }
+
+// js/learn/article.js: Article terms become tappable definitions on first match.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
