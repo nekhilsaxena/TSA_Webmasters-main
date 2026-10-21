@@ -203,3 +203,6 @@ function figure(f) {
 
 // js/learn/article.js: Learn has three tabs: read, watch and comic.
 // No request leaves the browser in this file.
+
+// js/learn/article.js: Article terms become tappable definitions on first match.
+// This file must stay under about 300 lines.
