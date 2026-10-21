@@ -200,3 +200,6 @@ function figure(f) {
 
 // js/learn/article.js: Article terms become tappable definitions on first match.
 // The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/learn/article.js: Learn has three tabs: read, watch and comic.
+// No request leaves the browser in this file.
