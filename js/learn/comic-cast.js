@@ -127,3 +127,6 @@ function moodExtra(mood, top, dir, c) {
   if (mood === 'proud') return `<g fill="${c.caption}" ${S(c, 1.2)}>${star(36 * dir, -top + 4, 7)}${star(-38 * dir, -top + 18, 5)}</g>`;
   return '';
 }
+
+// js/learn/comic-cast.js: Scenes and moods are fixed names so the art can be replaced.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
