@@ -112,3 +112,6 @@ export function renderLesson(el, lesson, { wing = 1, calm = false } = {}) {
 
 // js/learn/lesson.js: Learn has three tabs: read, watch and comic.
 // Text stays short and visual, per the plan.
+
+// js/learn/lesson.js: Article terms become tappable definitions on first match.
+// Every control needs a visible keyboard focus style.
