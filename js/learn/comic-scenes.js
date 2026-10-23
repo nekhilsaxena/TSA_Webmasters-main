@@ -162,3 +162,6 @@ const SCENES = {
 export function drawScene(name, c, W, H) {
   return (SCENES[name] || SCENES.museum)(c, W, H);
 }
+
+// js/learn/comic-scenes.js: Four to six panels per comic, drawn as SVG.
+// The layout must not scroll sideways at 360px wide.
