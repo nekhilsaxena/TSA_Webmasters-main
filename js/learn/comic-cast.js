@@ -133,3 +133,6 @@ function moodExtra(mood, top, dir, c) {
 
 // js/learn/comic-cast.js: Four to six panels per comic, drawn as SVG.
 // No request leaves the browser in this file.
+
+// js/learn/comic-cast.js: Scenes and moods are fixed names so the art can be replaced.
+// This file must stay under about 300 lines.
