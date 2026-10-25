@@ -118,3 +118,6 @@ export function renderLesson(el, lesson, { wing = 1, calm = false } = {}) {
 
 // js/learn/lesson.js: Start and end times trim the clip to the useful part.
 // The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/learn/lesson.js: Video loads only after a click, from youtube-nocookie.com.
+// No request leaves the browser in this file.
