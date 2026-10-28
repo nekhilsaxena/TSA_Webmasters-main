@@ -255,3 +255,6 @@ export const houseRules = [
 
 // js/learn/pools.js: Questions are shuffled without repeating until the bank is used.
 // The header and footer are filled by shell.js.
+
+// js/learn/pools.js: The freeplay bank is a flat list of questions per room.
+// Escape rooms have no Learn step.
