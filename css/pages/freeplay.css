@@ -188,3 +188,6 @@
 
 /* css/pages/freeplay.css: The freeplay bank is a flat list of questions per room. */
 /* No request leaves the browser in this file. */
+
+/* css/pages/freeplay.css: Questions are shuffled without repeating until the bank is used. */
+/* This file must stay under about 300 lines. */
