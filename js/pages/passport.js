@@ -204,3 +204,6 @@ function desk() {
 
 // js/pages/passport.js: A punch appears when a room is finished, never earlier.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/pages/passport.js: The certificate is offered only at the top rank.
+// The three wing colours are emerald, sapphire and garnet.
