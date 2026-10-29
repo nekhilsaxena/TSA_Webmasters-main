@@ -136,3 +136,6 @@ function certificate() {
 }
 
 const fact = (k, v) => h('div', {}, h('dt', {}, k), h('dd', {}, v));
+
+// js/pages/certificate.js: A punch appears when a room is finished, never earlier.
+// The layout must not scroll sideways at 360px wide.
