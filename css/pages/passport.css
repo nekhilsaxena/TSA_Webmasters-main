@@ -173,3 +173,6 @@ a.pp-card:hover .gcard__face--front { box-shadow: inset 0 0 0 3px var(--paper-li
 
 /* css/pages/passport.css: A punch appears when a room is finished, never earlier. */
 /* No request leaves the browser in this file. */
+
+/* css/pages/passport.css: The certificate is offered only at the top rank. */
+/* This file must stay under about 300 lines. */
