@@ -236,3 +236,6 @@
 .desk-signoff__line { border-bottom: 1px solid var(--ink); }
 .desk-record { border-top: 3px double var(--gold-ink); }
 .desk-record dt { font-family: var(--font-carve); font-weight: 700; letter-spacing: 0.04em; }
+
+/* css/pages/desk.css: Opening hours are text, not a script. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
