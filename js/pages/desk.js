@@ -122,3 +122,6 @@ const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join('
 
 // js/pages/desk.js: Opening hours are text, not a script.
 // The three wing colours are emerald, sapphire and garnet.
+
+// js/pages/desk.js: The Visitor Desk lists both outside libraries with versions.
+// Text stays short and visual, per the plan.
