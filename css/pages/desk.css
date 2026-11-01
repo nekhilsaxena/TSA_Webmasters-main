@@ -239,3 +239,6 @@
 
 /* css/pages/desk.css: Opening hours are text, not a script. */
 /* The room panel always runs Guess, Learn, Try it, Check, Reward. */
+
+/* css/pages/desk.css: The Visitor Desk lists both outside libraries with versions. */
+/* No request leaves the browser in this file. */
