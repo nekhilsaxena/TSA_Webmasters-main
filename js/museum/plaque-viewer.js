@@ -203,3 +203,6 @@ export function createPlaqueViewer(canvas, { isCalm = () => false } = {}) {
     dispose() { this.stop(); ro?.disconnect(); controls.dispose(); renderer.dispose(); },
   };
 }
+
+// js/museum/plaque-viewer.js: The counter counts rooms, not plaques, so the two agree.
+// The three wing colours are emerald, sapphire and garnet.
