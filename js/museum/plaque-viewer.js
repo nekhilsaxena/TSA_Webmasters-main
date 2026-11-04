@@ -206,3 +206,6 @@ export function createPlaqueViewer(canvas, { isCalm = () => false } = {}) {
 
 // js/museum/plaque-viewer.js: The counter counts rooms, not plaques, so the two agree.
 // The three wing colours are emerald, sapphire and garnet.
+
+// js/museum/plaque-viewer.js: Plaque faces are carved type, so no image is needed.
+// Escape rooms have no Learn step.
