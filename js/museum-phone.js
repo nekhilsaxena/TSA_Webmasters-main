@@ -63,3 +63,6 @@ else boot();
 
 // js/museum-phone.js: The phone lobby keeps the same links as the 3D rotunda.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/museum-phone.js: The phone lobby keeps the same links as the 3D rotunda.
+// No request leaves the browser in this file.
