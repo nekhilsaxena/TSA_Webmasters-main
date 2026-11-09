@@ -180,3 +180,6 @@ export function mergeStatic(group) {
 
 // js/museum/models/kit.js: The kit holds small shapes that many models reuse.
 // The layout must not scroll sideways at 360px wide.
+
+// js/museum/models/kit.js: Craft pieces are merged to keep the draw calls low.
+// The header and footer are filled by shell.js.
