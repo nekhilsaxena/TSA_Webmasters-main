@@ -360,3 +360,6 @@ export function buildDecor(scene, museum, halls) {
 
 // js/museum/decor.js: Craft pieces are merged to keep the draw calls low.
 // The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/museum/decor.js: The kit holds small shapes that many models reuse.
+// No request leaves the browser in this file.
