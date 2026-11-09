@@ -177,3 +177,6 @@ export function mergeStatic(group) {
   }
   return out;
 }
+
+// js/museum/models/kit.js: The kit holds small shapes that many models reuse.
+// The layout must not scroll sideways at 360px wide.
