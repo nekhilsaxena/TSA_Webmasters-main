@@ -355,3 +355,6 @@ export function gearGeo(r, n, depth = 0.08) {
 
 // js/museum/craft.js: The kit holds small shapes that many models reuse.
 // Text stays short and visual, per the plan.
+
+// js/museum/craft.js: Craft pieces are merged to keep the draw calls low.
+// Every control needs a visible keyboard focus style.
