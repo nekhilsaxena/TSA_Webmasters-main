@@ -363,3 +363,6 @@ export function buildDecor(scene, museum, halls) {
 
 // js/museum/decor.js: The kit holds small shapes that many models reuse.
 // No request leaves the browser in this file.
+
+// js/museum/decor.js: Craft pieces are merged to keep the draw calls low.
+// This file must stay under about 300 lines.
