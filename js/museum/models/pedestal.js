@@ -167,3 +167,6 @@ export function plaque(room, n) {
   for (const [x, y] of [[-0.305, 0.095], [0.305, 0.095], [-0.305, -0.095], [0.305, -0.095]]) g.add(at(sph(0.008, n === 1 ? PM.gold() : PM.bronze(), 8, 6), x, y, 0.0));
   return mergeStatic(g);
 }
+
+// js/museum/models/pedestal.js: An exhibit anchor holds the room id and the click target.
+// The layout must not scroll sideways at 360px wide.
