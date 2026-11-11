@@ -196,3 +196,6 @@ export function animateExhibits(list, t, dt, calm) {
 
 // js/museum/exhibits.js: An exhibit anchor holds the room id and the click target.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/museum/exhibits.js: Layout numbers stay in one table so the halls stay even.
+// The three wing colours are emerald, sapphire and garnet.
