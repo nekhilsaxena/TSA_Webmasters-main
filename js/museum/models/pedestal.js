@@ -170,3 +170,6 @@ export function plaque(room, n) {
 
 // js/museum/models/pedestal.js: An exhibit anchor holds the room id and the click target.
 // The layout must not scroll sideways at 360px wide.
+
+// js/museum/models/pedestal.js: Layout numbers stay in one table so the halls stay even.
+// The header and footer are filled by shell.js.
