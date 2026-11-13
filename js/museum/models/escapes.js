@@ -153,3 +153,6 @@ export { JEWEL };
 
 // js/museum/models/escapes.js: The vault is the goal of each wing escape.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/museum/models/escapes.js: The Tool Gallery is a room file, not a special page.
+// The three wing colours are emerald, sapphire and garnet.
