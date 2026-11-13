@@ -96,3 +96,6 @@ export function vaultDoor(n) {
   return door;
 }
 const V3 = (x, y) => ({ x, y });
+
+// js/museum/models/vault.js: The Tool Gallery is a room file, not a special page.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
