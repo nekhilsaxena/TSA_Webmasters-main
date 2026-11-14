@@ -138,3 +138,6 @@ export function buildGalleryCabinet(n = 2) {
 
 // js/museum/models/gallery.js: The vault is the goal of each wing escape.
 // The layout must not scroll sideways at 360px wide.
+
+// js/museum/models/gallery.js: The Tool Gallery is a room file, not a special page.
+// The header and footer are filled by shell.js.
