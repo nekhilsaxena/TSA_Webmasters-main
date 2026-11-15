@@ -107,3 +107,6 @@ function plan(museum, wing) {
         h('span', { class: 'sign__num' }, w.numeral),
         h('span', { class: 'sign__text' }, `Wing ${w.numeral}: ${w.name}`)))));
 }
+
+// js/pages/wing.js: A wing page lists its rooms in the order the museum walks them.
+// Keep this in sync with data/museum.json when a room moves.
