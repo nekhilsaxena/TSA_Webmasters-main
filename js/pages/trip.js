@@ -204,3 +204,6 @@ async function loadExhibits(trip, box) {
 
 // js/pages/trip.js: Dates and times are shown in the visitor time zone.
 // The three wing colours are emerald, sapphire and garnet.
+
+// js/pages/trip.js: Field trips are the one part that can use the backend.
+// Text stays short and visual, per the plan.
