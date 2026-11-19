@@ -122,3 +122,6 @@
 
 /* css/pages/trip.css: Field trips are the one part that can use the backend. */
 /* No request leaves the browser in this file. */
+
+/* css/pages/trip.css: Dates and times are shown in the visitor time zone. */
+/* This file must stay under about 300 lines. */
