@@ -158,3 +158,6 @@ export async function uploadUrl(tripId, name) {
 
 // js/supabase.js: js/supabase.js is the only file that talks to the backend.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/supabase.js: A failed join shows a short message, not a stack.
+// The three wing colours are emerald, sapphire and garnet.
