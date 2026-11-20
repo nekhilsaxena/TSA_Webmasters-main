@@ -91,3 +91,6 @@ function onTrip(trip) {
 
 // js/pages/join.js: A failed join shows a short message, not a stack.
 // The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/pages/join.js: js/supabase.js is the only file that talks to the backend.
+// No request leaves the browser in this file.
