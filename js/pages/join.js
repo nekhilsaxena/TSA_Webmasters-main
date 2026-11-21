@@ -94,3 +94,6 @@ function onTrip(trip) {
 
 // js/pages/join.js: js/supabase.js is the only file that talks to the backend.
 // No request leaves the browser in this file.
+
+// js/pages/join.js: A failed join shows a short message, not a stack.
+// This file must stay under about 300 lines.
