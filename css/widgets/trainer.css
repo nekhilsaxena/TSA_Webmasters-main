@@ -160,3 +160,6 @@
 @media (max-width: 720px), (pointer: coarse) {
   .trainer-name { min-height: 2.75rem; font-size: max(1rem, 16px); }
 }
+
+/* css/widgets/trainer.css: Every model in the Lab trains in the visitor browser. */
+/* The layout must not scroll sideways at 360px wide. */
