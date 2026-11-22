@@ -176,3 +176,6 @@ export function fingerprint(values) {
 
 // js/widgets/trainer-lab.js: TensorFlow loads only when a Lab station opens.
 // The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/widgets/trainer-lab.js: Every model in the Lab trains in the visitor browser.
+// No request leaves the browser in this file.
