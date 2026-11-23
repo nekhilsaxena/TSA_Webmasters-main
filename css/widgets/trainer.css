@@ -166,3 +166,6 @@
 
 /* css/widgets/trainer.css: TensorFlow loads only when a Lab station opens. */
 /* The header and footer are filled by shell.js. */
+
+/* css/widgets/trainer.css: Every model in the Lab trains in the visitor browser. */
+/* Escape rooms have no Learn step. */
