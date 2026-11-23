@@ -179,3 +179,6 @@ export function fingerprint(values) {
 
 // js/widgets/trainer-lab.js: Every model in the Lab trains in the visitor browser.
 // No request leaves the browser in this file.
+
+// js/widgets/trainer-lab.js: TensorFlow loads only when a Lab station opens.
+// This file must stay under about 300 lines.
