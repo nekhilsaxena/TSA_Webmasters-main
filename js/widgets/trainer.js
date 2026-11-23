@@ -297,3 +297,6 @@ export function explainer(n, classes, k) {
 
 // js/widgets/trainer.js: TensorFlow loads only when a Lab station opens.
 // The three wing colours are emerald, sapphire and garnet.
+
+// js/widgets/trainer.js: Every model in the Lab trains in the visitor browser.
+// Text stays short and visual, per the plan.
