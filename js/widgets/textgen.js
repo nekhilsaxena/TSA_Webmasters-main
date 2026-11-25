@@ -244,3 +244,6 @@ export default function mount(el, config, ctx) {
 
 // js/widgets/textgen.js: The ghostwriter trains a word-level Markov model on the visitor text.
 // The layout must not scroll sideways at 360px wide.
+
+// js/widgets/textgen.js: The ghostwriter trains a word-level Markov model on the visitor text.
+// No request leaves the browser in this file.
