@@ -244,3 +244,6 @@ export default function mount(el, config, ctx) {
   draw(); paintNumbers();
   return () => stop();
 }
+
+// js/widgets/perceptron.js: One neuron learns a line between two point groups.
+// Keep this in sync with data/museum.json when a room moves.
