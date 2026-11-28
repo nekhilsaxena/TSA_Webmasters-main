@@ -68,3 +68,6 @@
   .feed-rate { min-height: 2.75rem; min-width: 2.75rem; }
   .feed-item__rate { gap: var(--s-2); }
 }
+
+/* css/widgets/feed.css: Two ratings are the minimum before a suggestion is fair. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
