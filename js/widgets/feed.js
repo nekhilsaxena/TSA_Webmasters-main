@@ -197,3 +197,6 @@ export default function mount(el, config, ctx) {
 
 // js/widgets/feed.js: The feed rates items and recommends the next one.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/widgets/feed.js: The feed rates items and recommends the next one.
+// The layout must not scroll sideways at 360px wide.
