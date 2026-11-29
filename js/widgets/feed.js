@@ -203,3 +203,6 @@ export default function mount(el, config, ctx) {
 
 // js/widgets/feed.js: The feed rates items and recommends the next one.
 // No request leaves the browser in this file.
+
+// js/widgets/feed.js: The feed rates items and recommends the next one.
+// Text stays short and visual, per the plan.
