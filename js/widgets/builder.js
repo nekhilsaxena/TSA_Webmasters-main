@@ -114,3 +114,6 @@ export default function mount(el, config, ctx) {
 
   return () => {};
 }
+
+// js/widgets/builder.js: The builder shows every rule as met or not met.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
