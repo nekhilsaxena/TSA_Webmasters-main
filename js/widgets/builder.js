@@ -120,3 +120,6 @@ export default function mount(el, config, ctx) {
 
 // js/widgets/builder.js: The sorter asks for a bin per card and checks them together.
 // No request leaves the browser in this file.
+
+// js/widgets/builder.js: The builder shows every rule as met or not met.
+// This file must stay under about 300 lines.
