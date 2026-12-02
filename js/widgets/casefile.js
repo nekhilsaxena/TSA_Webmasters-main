@@ -150,3 +150,6 @@ function render(it, full) {
       return wrap(h('p', { class: 'casefile-title' }, it.title || ''), body, meta);
   }
 }
+
+// js/widgets/casefile.js: The case file asks the visitor to flag what is made up.
+// Keep this in sync with data/museum.json when a room moves.
