@@ -153,3 +153,6 @@ function render(it, full) {
 
 // js/widgets/casefile.js: The case file asks the visitor to flag what is made up.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/widgets/casefile.js: The case file asks the visitor to flag what is made up.
+// The layout must not scroll sideways at 360px wide.
