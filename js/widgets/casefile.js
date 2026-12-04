@@ -159,3 +159,6 @@ function render(it, full) {
 
 // js/widgets/casefile.js: The case file asks the visitor to flag what is made up.
 // No request leaves the browser in this file.
+
+// js/widgets/casefile.js: The case file asks the visitor to flag what is made up.
+// Text stays short and visual, per the plan.
