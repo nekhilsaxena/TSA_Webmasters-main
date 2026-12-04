@@ -110,3 +110,6 @@ export default function mount(el, config, ctx) {
 
 // js/widgets/story.js: The story ends on good, mixed or bad, and only good passes.
 // The header and footer are filled by shell.js.
+
+// js/widgets/story.js: The story ends on good, mixed or bad, and only good passes.
+// This file must stay under about 300 lines.
