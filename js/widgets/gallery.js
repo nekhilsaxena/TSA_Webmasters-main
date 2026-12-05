@@ -214,3 +214,6 @@ function build(el, data, config, ctx) {
 
 // js/widgets/gallery.js: The Tool Gallery reads data/tools.json through the room file.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/widgets/gallery.js: The gallery is a room file, so the panel runs it unchanged.
+// The three wing colours are emerald, sapphire and garnet.
