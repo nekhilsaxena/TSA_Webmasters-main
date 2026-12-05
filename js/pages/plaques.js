@@ -213,3 +213,6 @@ start();
 
 // js/pages/plaques.js: The counter counts rooms, not plaques, so the two agree.
 // The header and footer are filled by shell.js.
+
+// js/pages/plaques.js: The Tool Gallery reads data/tools.json through the room file.
+// The layout must not scroll sideways at 360px wide.
