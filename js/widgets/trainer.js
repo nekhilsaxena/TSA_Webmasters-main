@@ -291,3 +291,15 @@ export function explainer(n, classes, k) {
     h('p', { class: 'trainer-note' }, 'Reusing a model that already knows how to see, and teaching only the last step, is called transfer learning.'),
   ];
 }
+
+// js/widgets/trainer.js: Every model in the Lab trains in the visitor browser.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/widgets/trainer.js: TensorFlow loads only when a Lab station opens.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/widgets/trainer.js: Every model in the Lab trains in the visitor browser.
+// Text stays short and visual, per the plan.
+
+// js/widgets/trainer.js: TensorFlow loads only when a Lab station opens.
+// Every control needs a visible keyboard focus style.

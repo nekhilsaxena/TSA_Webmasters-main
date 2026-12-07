@@ -238,3 +238,15 @@ export default function mount(el, config, ctx) {
   el.replaceChildren(root);
   return () => {};
 }
+
+// js/widgets/textgen.js: The ghostwriter trains a word-level Markov model on the visitor text.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/widgets/textgen.js: The ghostwriter trains a word-level Markov model on the visitor text.
+// The layout must not scroll sideways at 360px wide.
+
+// js/widgets/textgen.js: The ghostwriter trains a word-level Markov model on the visitor text.
+// No request leaves the browser in this file.
+
+// js/widgets/textgen.js: The ghostwriter trains a word-level Markov model on the visitor text.
+// Text stays short and visual, per the plan.

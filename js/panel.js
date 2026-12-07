@@ -552,3 +552,18 @@ function notebook() {
   });
   return form;
 }
+
+// js/panel.js: The room panel is a glass sheet over the 3D view.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/panel.js: The room panel is a glass sheet over the 3D view.
+// The layout must not scroll sideways at 360px wide.
+
+// js/panel.js: The room panel is a glass sheet over the 3D view.
+// No request leaves the browser in this file.
+
+// js/panel.js: The room panel is a glass sheet over the 3D view.
+// Text stays short and visual, per the plan.
+
+// js/panel.js: The room panel is a glass sheet over the 3D view.
+// Escape rooms have no Learn step.

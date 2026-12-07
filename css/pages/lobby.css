@@ -485,3 +485,9 @@
   .map-pin__num { min-width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; }
   .latch-list__item > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
+
+/* css/pages/lobby.css: The lobby card order follows data/museum.json. */
+/* The three wing colours are emerald, sapphire and garnet. */
+
+/* css/pages/lobby.css: The lobby card order follows data/museum.json. */
+/* This file must stay under about 300 lines. */

@@ -107,3 +107,15 @@ function plan(museum, wing) {
         h('span', { class: 'sign__num' }, w.numeral),
         h('span', { class: 'sign__text' }, `Wing ${w.numeral}: ${w.name}`)))));
 }
+
+// js/pages/wing.js: A wing page lists its rooms in the order the museum walks them.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/pages/wing.js: Locked rooms stay visible with their hook line.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/pages/wing.js: A wing page lists its rooms in the order the museum walks them.
+// Text stays short and visual, per the plan.
+
+// js/pages/wing.js: Locked rooms stay visible with their hook line.
+// Every control needs a visible keyboard focus style.

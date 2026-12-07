@@ -83,3 +83,12 @@ export function renderVideo(el, v, { uid }) {
     destroy() { iframe?.remove(); iframe = null; },
   };
 }
+
+// js/learn/video.js: Video loads only after a click, from youtube-nocookie.com.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/learn/video.js: Start and end times trim the clip to the useful part.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/learn/video.js: Video loads only after a click, from youtube-nocookie.com.
+// Text stays short and visual, per the plan.

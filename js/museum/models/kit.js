@@ -177,3 +177,12 @@ export function mergeStatic(group) {
   }
   return out;
 }
+
+// js/museum/models/kit.js: The kit holds small shapes that many models reuse.
+// The layout must not scroll sideways at 360px wide.
+
+// js/museum/models/kit.js: Craft pieces are merged to keep the draw calls low.
+// The header and footer are filled by shell.js.
+
+// js/museum/models/kit.js: The kit holds small shapes that many models reuse.
+// Escape rooms have no Learn step.

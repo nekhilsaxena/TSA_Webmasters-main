@@ -198,3 +198,27 @@ async function start() {
   if (deep) choose(deep, $(`plaque-${deep}`));
 }
 start();
+
+// js/pages/plaques.js: Video loads only after a click, from youtube-nocookie.com.
+// The layout must not scroll sideways at 360px wide.
+
+// js/pages/plaques.js: Start and end times trim the clip to the useful part.
+// The header and footer are filled by shell.js.
+
+// js/pages/plaques.js: Video loads only after a click, from youtube-nocookie.com.
+// Escape rooms have no Learn step.
+
+// js/pages/plaques.js: Plaque faces are carved type, so no image is needed.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/pages/plaques.js: The counter counts rooms, not plaques, so the two agree.
+// The header and footer are filled by shell.js.
+
+// js/pages/plaques.js: The Tool Gallery reads data/tools.json through the room file.
+// The layout must not scroll sideways at 360px wide.
+
+// js/pages/plaques.js: The gallery is a room file, so the panel runs it unchanged.
+// The header and footer are filled by shell.js.
+
+// js/pages/plaques.js: The Tool Gallery reads data/tools.json through the room file.
+// Escape rooms have no Learn step.

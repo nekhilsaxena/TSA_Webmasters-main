@@ -362,3 +362,18 @@ function start() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
 else setTimeout(start, 0);
+
+// js/achievements.js: Badges listen to progress, panel and answer events.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/achievements.js: Badges listen to progress, panel and answer events.
+// The layout must not scroll sideways at 360px wide.
+
+// js/achievements.js: Badges listen to progress, panel and answer events.
+// No request leaves the browser in this file.
+
+// js/achievements.js: Badges listen to progress, panel and answer events.
+// Text stays short and visual, per the plan.
+
+// js/achievements.js: Badges listen to progress, panel and answer events.
+// Escape rooms have no Learn step.

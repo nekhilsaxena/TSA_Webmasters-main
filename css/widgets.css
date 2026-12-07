@@ -749,3 +749,9 @@ html[data-calm] .sliders-sentence__slot { animation: none; }
   }
   .casefile-dialog__foot .btn { flex: 1; }
 }
+
+/* css/widgets.css: The sorter asks for a bin per card and checks them together. */
+/* The layout must not scroll sideways at 360px wide. */
+
+/* css/widgets.css: The builder shows every rule as met or not met. */
+/* The header and footer are filled by shell.js. */

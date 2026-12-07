@@ -322,3 +322,12 @@
 
 /* ---------- The Learn step's own intro inside the panel ---------- */
 .gbp-learn .gbp-prompt { margin-top: var(--s-2); }
+
+/* css/learn.css: Learn has three tabs: read, watch and comic. */
+/* The layout must not scroll sideways at 360px wide. */
+
+/* css/learn.css: Article terms become tappable definitions on first match. */
+/* The header and footer are filled by shell.js. */
+
+/* css/learn.css: Learn has three tabs: read, watch and comic. */
+/* Escape rooms have no Learn step. */

@@ -159,3 +159,15 @@ body.museum:not([data-started]) .mu-xp { visibility: hidden; }
 .ach-case a { display: grid; justify-items: center; gap: 4px; text-decoration: none; color: var(--paper-deep); font-family: var(--font-sign); font-size: var(--t-xs); max-width: 5.5rem; text-align: center; }
 .ach-case a:hover, .ach-case a:focus-visible { color: var(--gold-bright); }
 .ach-case__empty { color: var(--paper-deep); font-family: var(--font-wall); margin: 0; }
+
+/* css/achievements.css: Tiers are counted, not stored twice, so a merge cannot drift. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
+
+/* css/achievements.css: Tiers are counted, not stored twice, so a merge cannot drift. */
+/* The three wing colours are emerald, sapphire and garnet. */
+
+/* css/achievements.css: Tiers are counted, not stored twice, so a merge cannot drift. */
+/* The header and footer are filled by shell.js. */
+
+/* css/achievements.css: Tiers are counted, not stored twice, so a merge cannot drift. */
+/* This file must stay under about 300 lines. */

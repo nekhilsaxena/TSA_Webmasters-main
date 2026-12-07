@@ -173,3 +173,12 @@ export function fingerprint(values) {
   values.forEach((v, i) => { const hgt = Math.max(1, (v / max) * c.height); x.fillRect(i * w, c.height - hgt, Math.max(1, w - 0.5), hgt); });
   return c;
 }
+
+// js/widgets/trainer-lab.js: TensorFlow loads only when a Lab station opens.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/widgets/trainer-lab.js: Every model in the Lab trains in the visitor browser.
+// No request leaves the browser in this file.
+
+// js/widgets/trainer-lab.js: TensorFlow loads only when a Lab station opens.
+// This file must stay under about 300 lines.

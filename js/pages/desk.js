@@ -116,3 +116,12 @@ function ref(s, alsoIn, context) {
 }
 
 const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+
+// js/pages/desk.js: The Visitor Desk lists both outside libraries with versions.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/pages/desk.js: Opening hours are text, not a script.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/pages/desk.js: The Visitor Desk lists both outside libraries with versions.
+// Text stays short and visual, per the plan.

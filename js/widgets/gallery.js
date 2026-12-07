@@ -211,3 +211,15 @@ function build(el, data, config, ctx) {
   el.replaceChildren(root);
   return () => { if (dialog.open) dialog.close(); };
 }
+
+// js/widgets/gallery.js: The Tool Gallery reads data/tools.json through the room file.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/widgets/gallery.js: The gallery is a room file, so the panel runs it unchanged.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/widgets/gallery.js: The Tool Gallery reads data/tools.json through the room file.
+// Text stays short and visual, per the plan.
+
+// js/widgets/gallery.js: The gallery is a room file, so the panel runs it unchanged.
+// Every control needs a visible keyboard focus style.

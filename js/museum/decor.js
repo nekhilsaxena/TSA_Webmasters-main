@@ -357,3 +357,12 @@ export function buildDecor(scene, museum, halls) {
   const next = () => { if (!pending.length) return; ensureHall(pending[0]); idle(next); };
   requestAnimationFrame(() => idle(next));              // after first paint
 }
+
+// js/museum/decor.js: Craft pieces are merged to keep the draw calls low.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/museum/decor.js: The kit holds small shapes that many models reuse.
+// No request leaves the browser in this file.
+
+// js/museum/decor.js: Craft pieces are merged to keep the draw calls low.
+// This file must stay under about 300 lines.

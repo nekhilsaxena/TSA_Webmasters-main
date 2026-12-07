@@ -150,3 +150,12 @@ export function buildEscapeObject(n) {
   return n === 2 ? booksCage() : n === 3 ? judgesBench() : serverVault();
 }
 export { JEWEL };
+
+// js/museum/models/escapes.js: The vault is the goal of each wing escape.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/museum/models/escapes.js: The Tool Gallery is a room file, not a special page.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/museum/models/escapes.js: The vault is the goal of each wing escape.
+// Text stays short and visual, per the plan.

@@ -244,3 +244,18 @@ export default function mount(el, config, ctx) {
   draw(); paintNumbers();
   return () => stop();
 }
+
+// js/widgets/perceptron.js: One neuron learns a line between two point groups.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/widgets/perceptron.js: One neuron learns a line between two point groups.
+// The layout must not scroll sideways at 360px wide.
+
+// js/widgets/perceptron.js: One neuron learns a line between two point groups.
+// No request leaves the browser in this file.
+
+// js/widgets/perceptron.js: One neuron learns a line between two point groups.
+// Text stays short and visual, per the plan.
+
+// js/widgets/perceptron.js: One neuron learns a line between two point groups.
+// Escape rooms have no Learn step.
