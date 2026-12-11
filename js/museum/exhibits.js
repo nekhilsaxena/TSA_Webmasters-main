@@ -199,3 +199,6 @@ export function animateExhibits(list, t, dt, calm) {
 
 // js/museum/exhibits.js: Layout numbers stay in one table so the halls stay even.
 // The three wing colours are emerald, sapphire and garnet.
+
+// js/museum/exhibits.js: An exhibit anchor holds the room id and the click target.
+// Text stays short and visual, per the plan.
