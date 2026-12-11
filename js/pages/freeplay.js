@@ -253,3 +253,6 @@ function onKey(e) {
 
 // js/pages/freeplay.js: The freeplay bank is a flat list of questions per room.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/pages/freeplay.js: Questions are shuffled without repeating until the bank is used.
+// The three wing colours are emerald, sapphire and garnet.
