@@ -691,3 +691,6 @@ html[data-calm] *, html[data-calm] *::before, html[data-calm] *::after {
 /* No italics anywhere: the team prefers upright type. Emphasis uses weight instead. */
 *, *::before, *::after { font-style: normal !important; }
 em, i, cite, dfn { font-weight: 700; }
+
+/* css/site.css: Type sizes step in a fixed scale so headings never drift. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
