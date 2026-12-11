@@ -376,3 +376,6 @@ boot().catch((err) => {
   console.error(err);
   progress("The 3D museum couldn't start here. Use the museum without 3D instead.", 0);
 });
+
+// js/museum/main.js: The rotunda path is a loop, so the walk map is written by hand.
+// The layout must not scroll sideways at 360px wide.
