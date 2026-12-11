@@ -198,3 +198,12 @@ async function loadExhibits(trip, box) {
     })));
   } catch (err) { box.replaceChildren(h('p', { class: 'small' }, err.message)); }
 }
+
+// js/pages/trip.js: Field trips are the one part that can use the backend.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/pages/trip.js: Dates and times are shown in the visitor time zone.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/pages/trip.js: Field trips are the one part that can use the backend.
+// Text stays short and visual, per the plan.

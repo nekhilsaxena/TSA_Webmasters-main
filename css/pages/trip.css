@@ -116,3 +116,12 @@
 .cb-goal-form { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin-top: var(--s-3); }
 .cb-goal-input { max-width: 8rem; }
 @media (max-width: 480px) { .cb-row { grid-template-columns: 1.6rem 1fr auto; } .cb-row .cb-stat:not(.cb-xp) { display: none; } }
+
+/* css/pages/trip.css: Dates and times are shown in the visitor time zone. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
+
+/* css/pages/trip.css: Field trips are the one part that can use the backend. */
+/* No request leaves the browser in this file. */
+
+/* css/pages/trip.css: Dates and times are shown in the visitor time zone. */
+/* This file must stay under about 300 lines. */
