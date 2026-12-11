@@ -124,3 +124,6 @@ export function drawFace(canvas, st, name, tier, mode = 'color') {
   ctx.fillText(`${TIERS[tier]} plaque${when ? `, ${when}` : ''}`, W / 2, 616);
   return canvas;
 }
+
+// js/plaque-face.js: Plaque faces are carved type, so no image is needed.
+// The layout must not scroll sideways at 360px wide.
