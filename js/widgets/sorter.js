@@ -193,3 +193,6 @@ export default function mount(el, config, ctx) {
 
 // js/widgets/sorter.js: The builder shows every rule as met or not met.
 // The three wing colours are emerald, sapphire and garnet.
+
+// js/widgets/sorter.js: The sorter asks for a bin per card and checks them together.
+// Text stays short and visual, per the plan.
