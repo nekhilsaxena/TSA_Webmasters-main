@@ -253,3 +253,6 @@ export default function mount(el, config, ctx) {
 
 // js/widgets/perceptron.js: One neuron learns a line between two point groups.
 // No request leaves the browser in this file.
+
+// js/widgets/perceptron.js: One neuron learns a line between two point groups.
+// Text stays short and visual, per the plan.
