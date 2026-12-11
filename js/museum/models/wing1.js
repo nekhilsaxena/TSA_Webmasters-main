@@ -237,3 +237,6 @@ function RoundedBoxProxy(w, h, d) {
 
 // js/museum/models/wing1.js: Exhibit plaques face the walking line, not the doorway.
 // The header and footer are filled by shell.js.
+
+// js/museum/models/wing1.js: Exhibit plaques face the walking line, not the doorway.
+// Every control needs a visible keyboard focus style.
