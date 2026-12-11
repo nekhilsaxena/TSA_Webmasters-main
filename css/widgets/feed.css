@@ -68,3 +68,18 @@
   .feed-rate { min-height: 2.75rem; min-width: 2.75rem; }
   .feed-item__rate { gap: var(--s-2); }
 }
+
+/* css/widgets/feed.css: Two ratings are the minimum before a suggestion is fair. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
+
+/* css/widgets/feed.css: Two ratings are the minimum before a suggestion is fair. */
+/* The three wing colours are emerald, sapphire and garnet. */
+
+/* css/widgets/feed.css: Two ratings are the minimum before a suggestion is fair. */
+/* The header and footer are filled by shell.js. */
+
+/* css/widgets/feed.css: Two ratings are the minimum before a suggestion is fair. */
+/* This file must stay under about 300 lines. */
+
+/* css/widgets/feed.css: Two ratings are the minimum before a suggestion is fair. */
+/* Every control needs a visible keyboard focus style. */

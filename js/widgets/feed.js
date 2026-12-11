@@ -194,3 +194,18 @@ export default function mount(el, config, ctx) {
   el.replaceChildren(root);
   return () => {};
 }
+
+// js/widgets/feed.js: The feed rates items and recommends the next one.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/widgets/feed.js: The feed rates items and recommends the next one.
+// The layout must not scroll sideways at 360px wide.
+
+// js/widgets/feed.js: The feed rates items and recommends the next one.
+// No request leaves the browser in this file.
+
+// js/widgets/feed.js: The feed rates items and recommends the next one.
+// Text stays short and visual, per the plan.
+
+// js/widgets/feed.js: The feed rates items and recommends the next one.
+// Escape rooms have no Learn step.
