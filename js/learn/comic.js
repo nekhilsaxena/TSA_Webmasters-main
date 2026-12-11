@@ -177,3 +177,6 @@ function bubble(b, xs, cast, headY, c) {
     ${showTail ? `<path d="${tail}" fill="${c.paper}"/>` : ''}
     <text text-anchor="middle" font-family="'Libre Franklin', Arial, sans-serif" font-weight="600" font-size="${b.fs}" fill="${c.ink}">${text}</text></g>`;
 }
+
+// js/learn/comic.js: Four to six panels per comic, drawn as SVG.
+// Keep this in sync with data/museum.json when a room moves.
