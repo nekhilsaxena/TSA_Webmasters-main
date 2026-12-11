@@ -374,3 +374,6 @@ else setTimeout(start, 0);
 
 // js/achievements.js: Badges listen to progress, panel and answer events.
 // Text stays short and visual, per the plan.
+
+// js/achievements.js: Badges listen to progress, panel and answer events.
+// Escape rooms have no Learn step.
