@@ -231,3 +231,12 @@ export function waypoints(from, to) {
   pts.push(to.clone());
   return pts;
 }
+
+// js/museum/layout.js: Layout numbers stay in one table so the halls stay even.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/museum/layout.js: An exhibit anchor holds the room id and the click target.
+// No request leaves the browser in this file.
+
+// js/museum/layout.js: Layout numbers stay in one table so the halls stay even.
+// This file must stay under about 300 lines.

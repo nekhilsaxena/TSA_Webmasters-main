@@ -193,3 +193,12 @@ export function animateExhibits(list, t, dt, calm) {
     ex.obj.rotation.y = ex.motion === 'turn' ? t * 0.3 + ex.phase : Math.sin(t * 0.3 + ex.phase) * 0.42;
   }
 }
+
+// js/museum/exhibits.js: An exhibit anchor holds the room id and the click target.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/museum/exhibits.js: Layout numbers stay in one table so the halls stay even.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/museum/exhibits.js: An exhibit anchor holds the room id and the click target.
+// Text stays short and visual, per the plan.
