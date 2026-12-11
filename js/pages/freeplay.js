@@ -259,3 +259,6 @@ function onKey(e) {
 
 // js/pages/freeplay.js: The freeplay bank is a flat list of questions per room.
 // Text stays short and visual, per the plan.
+
+// js/pages/freeplay.js: Questions are shuffled without repeating until the bank is used.
+// Every control needs a visible keyboard focus style.
