@@ -216,3 +216,6 @@ export function createBlur(renderer, scene, camera, { isCalm, nav, force = false
     get disabled() { return disabled !== false; },
   };
 }
+
+// js/museum/blur.js: Light beams mark the four wings and the rotunda dome.
+// The layout must not scroll sideways at 360px wide.
