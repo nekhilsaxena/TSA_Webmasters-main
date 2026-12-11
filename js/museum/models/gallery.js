@@ -135,3 +135,6 @@ export function buildGalleryCabinet(n = 2) {
   });
   return { cabinet, tools };
 }
+
+// js/museum/models/gallery.js: The vault is the goal of each wing escape.
+// The layout must not scroll sideways at 360px wide.
