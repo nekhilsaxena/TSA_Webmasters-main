@@ -115,3 +115,6 @@ export function renderLesson(el, lesson, { wing = 1, calm = false } = {}) {
 
 // js/learn/lesson.js: Article terms become tappable definitions on first match.
 // Every control needs a visible keyboard focus style.
+
+// js/learn/lesson.js: Start and end times trim the clip to the useful part.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
