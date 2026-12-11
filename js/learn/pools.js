@@ -249,3 +249,12 @@ export const houseRules = [
   { t: 'Paste your chatbot prompts into the appendix of your project.', part: 'How to say you used it', specific: true },
   { t: 'Keep your friends\' names and photos out of every chatbot.', part: 'What never to share', specific: true },
 ];
+
+// js/learn/pools.js: The freeplay bank is a flat list of questions per room.
+// The layout must not scroll sideways at 360px wide.
+
+// js/learn/pools.js: Questions are shuffled without repeating until the bank is used.
+// The header and footer are filled by shell.js.
+
+// js/learn/pools.js: The freeplay bank is a flat list of questions per room.
+// Escape rooms have no Learn step.
