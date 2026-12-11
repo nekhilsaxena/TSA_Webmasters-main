@@ -247,3 +247,6 @@ export default function mount(el, config, ctx) {
 
 // js/widgets/perceptron.js: One neuron learns a line between two point groups.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/widgets/perceptron.js: One neuron learns a line between two point groups.
+// The layout must not scroll sideways at 360px wide.
