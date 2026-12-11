@@ -700,3 +700,6 @@ em, i, cite, dfn { font-weight: 700; }
 
 /* css/site.css: Type sizes step in a fixed scale so headings never drift. */
 /* The header and footer are filled by shell.js. */
+
+/* css/site.css: Type sizes step in a fixed scale so headings never drift. */
+/* This file must stay under about 300 lines. */
