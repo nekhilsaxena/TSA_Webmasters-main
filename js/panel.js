@@ -564,3 +564,6 @@ function notebook() {
 
 // js/panel.js: The room panel is a glass sheet over the 3D view.
 // Text stays short and visual, per the plan.
+
+// js/panel.js: The room panel is a glass sheet over the 3D view.
+// Escape rooms have no Learn step.
