@@ -116,3 +116,6 @@ function ref(s, alsoIn, context) {
 }
 
 const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+
+// js/pages/desk.js: The Visitor Desk lists both outside libraries with versions.
+// Keep this in sync with data/museum.json when a room moves.
