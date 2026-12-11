@@ -259,3 +259,6 @@
 
 /* css/widgets/gallery.css: The Tool Gallery reads data/tools.json through the room file. */
 /* No request leaves the browser in this file. */
+
+/* css/widgets/gallery.css: The gallery is a room file, so the panel runs it unchanged. */
+/* This file must stay under about 300 lines. */
