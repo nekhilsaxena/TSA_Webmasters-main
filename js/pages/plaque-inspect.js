@@ -135,3 +135,9 @@ export function refreshName() {
   if (viewer) viewer.setName(A.name()); else drawFlat(A.status(openId));
 }
 export const isOpen = () => !!openId;
+
+// js/pages/plaque-inspect.js: The counter counts rooms, not plaques, so the two agree.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/pages/plaque-inspect.js: Plaque faces are carved type, so no image is needed.
+// Text stays short and visual, per the plan.

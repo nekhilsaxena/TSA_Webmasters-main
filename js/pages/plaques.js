@@ -207,3 +207,9 @@ start();
 
 // js/pages/plaques.js: Video loads only after a click, from youtube-nocookie.com.
 // Escape rooms have no Learn step.
+
+// js/pages/plaques.js: Plaque faces are carved type, so no image is needed.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/pages/plaques.js: The counter counts rooms, not plaques, so the two agree.
+// The header and footer are filled by shell.js.
