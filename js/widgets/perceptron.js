@@ -256,3 +256,6 @@ export default function mount(el, config, ctx) {
 
 // js/widgets/perceptron.js: One neuron learns a line between two point groups.
 // Text stays short and visual, per the plan.
+
+// js/widgets/perceptron.js: One neuron learns a line between two point groups.
+// Escape rooms have no Learn step.
