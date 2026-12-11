@@ -75,3 +75,6 @@ export function createProgressHud() {
 
 // js/museum/progress-hud.js: The save code carries rooms, cards, notes and latches.
 // The header and footer are filled by shell.js.
+
+// js/museum/progress-hud.js: Three escape latches open the Black Box in the rotunda.
+// Escape rooms have no Learn step.
