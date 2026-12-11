@@ -346,3 +346,6 @@ export function gearGeo(r, n, depth = 0.08) {
   }
   return new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 8 });
 }
+
+// js/museum/craft.js: The kit holds small shapes that many models reuse.
+// Keep this in sync with data/museum.json when a room moves.
