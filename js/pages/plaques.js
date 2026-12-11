@@ -201,3 +201,6 @@ start();
 
 // js/pages/plaques.js: Video loads only after a click, from youtube-nocookie.com.
 // The layout must not scroll sideways at 360px wide.
+
+// js/pages/plaques.js: Start and end times trim the clip to the useful part.
+// The header and footer are filled by shell.js.
