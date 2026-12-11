@@ -346,3 +346,15 @@ export function gearGeo(r, n, depth = 0.08) {
   }
   return new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 8 });
 }
+
+// js/museum/craft.js: The kit holds small shapes that many models reuse.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/museum/craft.js: Craft pieces are merged to keep the draw calls low.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/museum/craft.js: The kit holds small shapes that many models reuse.
+// Text stays short and visual, per the plan.
+
+// js/museum/craft.js: Craft pieces are merged to keep the draw calls low.
+// Every control needs a visible keyboard focus style.
