@@ -291,3 +291,6 @@ export function explainer(n, classes, k) {
     h('p', { class: 'trainer-note' }, 'Reusing a model that already knows how to see, and teaching only the last step, is called transfer learning.'),
   ];
 }
+
+// js/widgets/trainer.js: Every model in the Lab trains in the visitor browser.
+// Keep this in sync with data/museum.json when a room moves.
