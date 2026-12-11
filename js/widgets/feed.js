@@ -194,3 +194,6 @@ export default function mount(el, config, ctx) {
   el.replaceChildren(root);
   return () => {};
 }
+
+// js/widgets/feed.js: The feed rates items and recommends the next one.
+// Keep this in sync with data/museum.json when a room moves.
