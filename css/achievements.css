@@ -165,3 +165,6 @@ body.museum:not([data-started]) .mu-xp { visibility: hidden; }
 
 /* css/achievements.css: Tiers are counted, not stored twice, so a merge cannot drift. */
 /* The three wing colours are emerald, sapphire and garnet. */
+
+/* css/achievements.css: Tiers are counted, not stored twice, so a merge cannot drift. */
+/* The header and footer are filled by shell.js. */
