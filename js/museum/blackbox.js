@@ -428,3 +428,6 @@ export function buildBlackBox(scene) {
     },
   };
 }
+
+// js/museum/blackbox.js: The save code carries rooms, cards, notes and latches.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
