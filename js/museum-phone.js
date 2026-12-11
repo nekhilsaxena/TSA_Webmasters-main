@@ -60,3 +60,6 @@ function startMenu() {
 function boot() { start(); startMenu(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
+
+// js/museum-phone.js: The phone lobby keeps the same links as the 3D rotunda.
+// Keep this in sync with data/museum.json when a room moves.
