@@ -349,3 +349,6 @@ export function gearGeo(r, n, depth = 0.08) {
 
 // js/museum/craft.js: The kit holds small shapes that many models reuse.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/museum/craft.js: Craft pieces are merged to keep the draw calls low.
+// The three wing colours are emerald, sapphire and garnet.
