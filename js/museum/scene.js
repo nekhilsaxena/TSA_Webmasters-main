@@ -415,3 +415,6 @@ export function buildDesk(scene) {
   scene.add(g);
   return g;
 }
+
+// js/museum/scene.js: The glass overlay blurs the museum behind the panel.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
