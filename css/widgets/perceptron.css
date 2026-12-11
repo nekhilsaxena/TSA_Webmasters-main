@@ -54,3 +54,6 @@
 @media (max-width: 720px), (pointer: coarse) {
   .perceptron-chip { min-height: 2.75rem; }
 }
+
+/* css/widgets/perceptron.css: The line is redrawn in the same frame as the weights. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
