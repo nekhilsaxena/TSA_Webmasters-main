@@ -212,3 +212,6 @@ body.hall:not([data-mode="room"]) .ph-grid { grid-template-columns: repeat(auto-
   .ph-dialog__stage, .ph-dialog__canvas { min-height: 18rem; height: 18rem; }
   .ph-dialog__side { padding: var(--s-5) var(--s-4); }
 }
+
+/* css/pages/plaques.css: Plaque faces are carved type, so no image is needed. */
+/* No request leaves the browser in this file. */
