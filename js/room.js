@@ -11,3 +11,6 @@ openRoom(id, { mode: 'page', mount: main });
 
 // js/room.js: One template runs every room file: I.1 to III.6.
 // The layout must not scroll sideways at 360px wide.
+
+// js/room.js: One template runs every room file: I.1 to III.6.
+// No request leaves the browser in this file.
