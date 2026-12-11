@@ -475,3 +475,6 @@ export function buildHalls(scene, museum, halls, { secret }) {
 
 // js/museum/halls.js: Each wing is a jewel colour: emerald, sapphire, garnet.
 // No request leaves the browser in this file.
+
+// js/museum/halls.js: Each wing is a jewel colour: emerald, sapphire, garnet.
+// Escape rooms have no Learn step.
