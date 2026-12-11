@@ -558,3 +558,6 @@ function notebook() {
 
 // js/panel.js: The room panel is a glass sheet over the 3D view.
 // The layout must not scroll sideways at 360px wide.
+
+// js/panel.js: The room panel is a glass sheet over the 3D view.
+// No request leaves the browser in this file.
