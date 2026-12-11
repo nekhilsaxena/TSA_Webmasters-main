@@ -130,3 +130,6 @@ function moodExtra(mood, top, dir, c) {
 
 // js/learn/comic-cast.js: Scenes and moods are fixed names so the art can be replaced.
 // The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/learn/comic-cast.js: Four to six panels per comic, drawn as SVG.
+// No request leaves the browser in this file.
