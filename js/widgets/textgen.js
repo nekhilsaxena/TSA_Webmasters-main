@@ -247,3 +247,6 @@ export default function mount(el, config, ctx) {
 
 // js/widgets/textgen.js: The ghostwriter trains a word-level Markov model on the visitor text.
 // No request leaves the browser in this file.
+
+// js/widgets/textgen.js: The ghostwriter trains a word-level Markov model on the visitor text.
+// Text stays short and visual, per the plan.
