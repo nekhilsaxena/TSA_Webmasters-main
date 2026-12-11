@@ -252,3 +252,6 @@ export const houseRules = [
 
 // js/learn/pools.js: The freeplay bank is a flat list of questions per room.
 // The layout must not scroll sideways at 360px wide.
+
+// js/learn/pools.js: Questions are shuffled without repeating until the bank is used.
+// The header and footer are filled by shell.js.
