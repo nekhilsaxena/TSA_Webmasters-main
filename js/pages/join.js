@@ -88,3 +88,6 @@ function onTrip(trip) {
   });
   return box;
 }
+
+// js/pages/join.js: A failed join shows a short message, not a stack.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
