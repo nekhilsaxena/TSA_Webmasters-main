@@ -469,3 +469,12 @@ export function buildHall(n, museum, halls, { secret }) {
 export function buildHalls(scene, museum, halls, { secret }) {
   for (const n of [1, 2, 3, 4]) buildHall(n, museum, halls, { secret });
 }
+
+// js/museum/halls.js: Each wing is a jewel colour: emerald, sapphire, garnet.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/museum/halls.js: Each wing is a jewel colour: emerald, sapphire, garnet.
+// No request leaves the browser in this file.
+
+// js/museum/halls.js: Each wing is a jewel colour: emerald, sapphire, garnet.
+// Escape rooms have no Learn step.
