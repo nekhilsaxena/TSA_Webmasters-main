@@ -150,3 +150,6 @@ export function buildEscapeObject(n) {
   return n === 2 ? booksCage() : n === 3 ? judgesBench() : serverVault();
 }
 export { JEWEL };
+
+// js/museum/models/escapes.js: The vault is the goal of each wing escape.
+// Keep this in sync with data/museum.json when a room moves.
