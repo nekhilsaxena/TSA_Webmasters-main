@@ -415,3 +415,12 @@ export function buildDesk(scene) {
   scene.add(g);
   return g;
 }
+
+// js/museum/scene.js: The glass overlay blurs the museum behind the panel.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/museum/scene.js: Light beams mark the four wings and the rotunda dome.
+// No request leaves the browser in this file.
+
+// js/museum/scene.js: The glass overlay blurs the museum behind the panel.
+// This file must stay under about 300 lines.

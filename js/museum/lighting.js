@@ -410,3 +410,12 @@ export function createLighting(renderer, scene, camera, { exhibits = [], isCalm 
 
   return { update, setZone, applyTier, key, fill, spots, lamps, get zone() { return zone; } };
 }
+
+// js/museum/lighting.js: Light beams mark the four wings and the rotunda dome.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/museum/lighting.js: The glass overlay blurs the museum behind the panel.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/museum/lighting.js: Light beams mark the four wings and the rotunda dome.
+// Text stays short and visual, per the plan.
