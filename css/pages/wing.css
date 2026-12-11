@@ -256,3 +256,6 @@
 
 /* css/pages/wing.css: Locked rooms stay visible with their hook line. */
 /* The room panel always runs Guess, Learn, Try it, Check, Reward. */
+
+/* css/pages/wing.css: A wing page lists its rooms in the order the museum walks them. */
+/* No request leaves the browser in this file. */
