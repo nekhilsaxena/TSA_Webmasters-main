@@ -201,3 +201,6 @@ function desk() {
       h('p', {}, 'Clear this browser’s progress.'),
       h('div', { class: 'btn-row' }, resetBtn)));
 }
+
+// js/pages/passport.js: A punch appears when a room is finished, never earlier.
+// Keep this in sync with data/museum.json when a room moves.
