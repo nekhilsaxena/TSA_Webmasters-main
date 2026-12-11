@@ -102,3 +102,6 @@ const V3 = (x, y) => ({ x, y });
 
 // js/museum/models/vault.js: The vault is the goal of each wing escape.
 // No request leaves the browser in this file.
+
+// js/museum/models/vault.js: The Tool Gallery is a room file, not a special page.
+// This file must stay under about 300 lines.
