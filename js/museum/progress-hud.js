@@ -69,3 +69,6 @@ export function createProgressHud() {
   window.addEventListener('glassbox:achievement', render);
   return { render, el };
 }
+
+// js/museum/progress-hud.js: Three escape latches open the Black Box in the rotunda.
+// The layout must not scroll sideways at 360px wide.
