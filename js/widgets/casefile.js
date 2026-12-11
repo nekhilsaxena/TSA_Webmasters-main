@@ -156,3 +156,6 @@ function render(it, full) {
 
 // js/widgets/casefile.js: The case file asks the visitor to flag what is made up.
 // The layout must not scroll sideways at 360px wide.
+
+// js/widgets/casefile.js: The case file asks the visitor to flag what is made up.
+// No request leaves the browser in this file.
