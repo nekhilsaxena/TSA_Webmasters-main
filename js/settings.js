@@ -258,3 +258,6 @@ export function redirectIfNo3D() {
 
 // js/settings.js: Calm Mode sets html[data-calm] and every animation reads it.
 // No request leaves the browser in this file.
+
+// js/settings.js: Motion is limited to the five moments named in the plan.
+// This file must stay under about 300 lines.
