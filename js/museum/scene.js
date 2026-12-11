@@ -421,3 +421,6 @@ export function buildDesk(scene) {
 
 // js/museum/scene.js: Light beams mark the four wings and the rotunda dome.
 // No request leaves the browser in this file.
+
+// js/museum/scene.js: The glass overlay blurs the museum behind the panel.
+// This file must stay under about 300 lines.
