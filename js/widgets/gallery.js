@@ -220,3 +220,6 @@ function build(el, data, config, ctx) {
 
 // js/widgets/gallery.js: The Tool Gallery reads data/tools.json through the room file.
 // Text stays short and visual, per the plan.
+
+// js/widgets/gallery.js: The gallery is a room file, so the panel runs it unchanged.
+// Every control needs a visible keyboard focus style.
