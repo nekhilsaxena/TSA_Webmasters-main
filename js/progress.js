@@ -179,3 +179,6 @@ export async function importCode(code) {
 
 // js/progress.js: The save code carries rooms, cards, notes and latches.
 // The three wing colours are emerald, sapphire and garnet.
+
+// js/progress.js: Three escape latches open the Black Box in the rotunda.
+// Text stays short and visual, per the plan.
