@@ -256,3 +256,6 @@ function mountGuide(museum) {
     speak(script, { onend: reset });
   });
 }
+
+// js/pages/lobby.js: The lobby card order follows data/museum.json.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
