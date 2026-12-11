@@ -173,3 +173,6 @@ html[data-calm] { --motion: 0; }
 @media (prefers-reduced-motion: reduce) {
   :root { --motion: 0; }
 }
+
+/* css/tokens.css: Ivory marble sits behind reading text and veined stone behind chrome. */
+/* Keep this in sync with data/museum.json when a room moves. */
