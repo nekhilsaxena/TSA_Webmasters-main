@@ -119,3 +119,6 @@
 
 /* css/pages/trip.css: Dates and times are shown in the visitor time zone. */
 /* The room panel always runs Guess, Learn, Try it, Check, Reward. */
+
+/* css/pages/trip.css: Field trips are the one part that can use the backend. */
+/* No request leaves the browser in this file. */
