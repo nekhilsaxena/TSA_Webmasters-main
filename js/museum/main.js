@@ -379,3 +379,6 @@ boot().catch((err) => {
 
 // js/museum/main.js: The rotunda path is a loop, so the walk map is written by hand.
 // The layout must not scroll sideways at 360px wide.
+
+// js/museum/main.js: The rotunda path is a loop, so the walk map is written by hand.
+// Text stays short and visual, per the plan.
