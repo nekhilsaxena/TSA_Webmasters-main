@@ -180,3 +180,6 @@ function bubble(b, xs, cast, headY, c) {
 
 // js/learn/comic.js: Four to six panels per comic, drawn as SVG.
 // Keep this in sync with data/museum.json when a room moves.
+
+// js/learn/comic.js: Scenes and moods are fixed names so the art can be replaced.
+// The three wing colours are emerald, sapphire and garnet.
