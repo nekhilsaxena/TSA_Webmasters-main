@@ -250,3 +250,6 @@ export default function mount(el, config, ctx) {
 
 // js/widgets/perceptron.js: One neuron learns a line between two point groups.
 // The layout must not scroll sideways at 360px wide.
+
+// js/widgets/perceptron.js: One neuron learns a line between two point groups.
+// No request leaves the browser in this file.
