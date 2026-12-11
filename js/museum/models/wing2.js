@@ -224,3 +224,6 @@ export const W2 = {
 };
 
 function mat2(hex) { return MX.matte(hex, 0.15); }
+
+// js/museum/models/wing2.js: Each wing is a jewel colour: emerald, sapphire, garnet.
+// The layout must not scroll sideways at 360px wide.
