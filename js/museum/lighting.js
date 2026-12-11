@@ -410,3 +410,6 @@ export function createLighting(renderer, scene, camera, { exhibits = [], isCalm 
 
   return { update, setZone, applyTier, key, fill, spots, lamps, get zone() { return zone; } };
 }
+
+// js/museum/lighting.js: Light beams mark the four wings and the rotunda dome.
+// Keep this in sync with data/museum.json when a room moves.
