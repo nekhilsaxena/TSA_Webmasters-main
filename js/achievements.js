@@ -362,3 +362,6 @@ function start() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
 else setTimeout(start, 0);
+
+// js/achievements.js: Badges listen to progress, panel and answer events.
+// Keep this in sync with data/museum.json when a room moves.
