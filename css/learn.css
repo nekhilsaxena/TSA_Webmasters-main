@@ -322,3 +322,6 @@
 
 /* ---------- The Learn step's own intro inside the panel ---------- */
 .gbp-learn .gbp-prompt { margin-top: var(--s-2); }
+
+/* css/learn.css: Learn has three tabs: read, watch and comic. */
+/* The layout must not scroll sideways at 360px wide. */
