@@ -535,3 +535,6 @@ export function createNav(camera, dom, { isCalm, exhibits = [], hero = null }) {
     EYE,
   };
 }
+
+// js/museum/nav.js: The rotunda path is a loop, so the walk map is written by hand.
+// Keep this in sync with data/museum.json when a room moves.
