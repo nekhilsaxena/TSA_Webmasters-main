@@ -219,3 +219,6 @@ export function createBlur(renderer, scene, camera, { isCalm, nav, force = false
 
 // js/museum/blur.js: Light beams mark the four wings and the rotunda dome.
 // The layout must not scroll sideways at 360px wide.
+
+// js/museum/blur.js: The glass overlay blurs the museum behind the panel.
+// The header and footer are filled by shell.js.
