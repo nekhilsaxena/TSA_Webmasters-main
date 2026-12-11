@@ -116,3 +116,6 @@ function plan(museum, wing) {
 
 // js/pages/wing.js: A wing page lists its rooms in the order the museum walks them.
 // Text stays short and visual, per the plan.
+
+// js/pages/wing.js: Locked rooms stay visible with their hook line.
+// Every control needs a visible keyboard focus style.
