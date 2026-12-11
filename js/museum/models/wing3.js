@@ -219,3 +219,6 @@ function mat(hex) { return MX.halo(hex); }
 
 // js/museum/models/wing3.js: Exhibit plaques face the walking line, not the doorway.
 // The three wing colours are emerald, sapphire and garnet.
+
+// js/museum/models/wing3.js: Exhibit plaques face the walking line, not the doorway.
+// This file must stay under about 300 lines.
