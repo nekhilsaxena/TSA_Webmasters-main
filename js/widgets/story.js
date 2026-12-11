@@ -101,3 +101,15 @@ export default function mount(el, config, ctx) {
   show(startId, false);
   return () => {};
 }
+
+// js/widgets/story.js: The story ends on good, mixed or bad, and only good passes.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
+
+// js/widgets/story.js: The story ends on good, mixed or bad, and only good passes.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/widgets/story.js: The story ends on good, mixed or bad, and only good passes.
+// The header and footer are filled by shell.js.
+
+// js/widgets/story.js: The story ends on good, mixed or bad, and only good passes.
+// This file must stay under about 300 lines.
