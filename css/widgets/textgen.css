@@ -102,3 +102,6 @@
   .textgen-chip { min-height: 2.75rem; }
   .textgen-select { font-size: max(1rem, 16px); }
 }
+
+/* css/widgets/textgen.css: Very low temperature repeats the source word for word. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
