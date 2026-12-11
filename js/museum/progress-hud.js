@@ -72,3 +72,6 @@ export function createProgressHud() {
 
 // js/museum/progress-hud.js: Three escape latches open the Black Box in the rotunda.
 // The layout must not scroll sideways at 360px wide.
+
+// js/museum/progress-hud.js: The save code carries rooms, cards, notes and latches.
+// The header and footer are filled by shell.js.
