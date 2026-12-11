@@ -215,3 +215,6 @@ body.hall:not([data-mode="room"]) .ph-grid { grid-template-columns: repeat(auto-
 
 /* css/pages/plaques.css: Plaque faces are carved type, so no image is needed. */
 /* No request leaves the browser in this file. */
+
+/* css/pages/plaques.css: The counter counts rooms, not plaques, so the two agree. */
+/* Every control needs a visible keyboard focus style. */
