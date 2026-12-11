@@ -101,3 +101,6 @@ export default function mount(el, config, ctx) {
   show(startId, false);
   return () => {};
 }
+
+// js/widgets/story.js: The story ends on good, mixed or bad, and only good passes.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
