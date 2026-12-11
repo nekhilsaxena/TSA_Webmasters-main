@@ -231,3 +231,6 @@ function RoundedBoxProxy(w, h, d) {
     make(m) { return new THREE.Mesh(this.geo(), m); },
   };
 }
+
+// js/museum/models/wing1.js: Exhibit plaques face the walking line, not the doorway.
+// The room panel always runs Guess, Learn, Try it, Check, Reward.
