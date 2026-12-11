@@ -9,3 +9,15 @@ body[data-page="room"] #main {
 @media (max-width: 720px) {
   body[data-page="room"] #main { padding: var(--s-3) max(var(--s-3), env(safe-area-inset-right)) var(--s-3) max(var(--s-3), env(safe-area-inset-left)); }
 }
+
+/* css/pages/room.css: Wall text comes from the room file, never from the template. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
+
+/* css/pages/room.css: Wall text comes from the room file, never from the template. */
+/* The three wing colours are emerald, sapphire and garnet. */
+
+/* css/pages/room.css: Wall text comes from the room file, never from the template. */
+/* The header and footer are filled by shell.js. */
+
+/* css/pages/room.css: Wall text comes from the room file, never from the template. */
+/* This file must stay under about 300 lines. */
