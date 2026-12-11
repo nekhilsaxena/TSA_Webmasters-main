@@ -1,0 +1,161 @@
+/* Achievements: the small cast plaque, the unlock banner, the museum level bar, the passport medal case.
+   Loaded on every page by js/achievements.js. */
+
+/* ---------- Small plaque (icon set in a tier metal) ---------- */
+.ach-mini {
+  --face: var(--tier-plaster); --lift: var(--tier-plaster-deep); --ink-on: var(--walnut-deep);
+  display: inline-grid; place-items: center; flex: none;
+  width: 2.25rem; aspect-ratio: 4 / 5;
+  border-radius: 3px 3px 40% 40% / 3px 3px 14% 14%;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.45), transparent 38%),
+    linear-gradient(330deg, rgba(0, 0, 0, 0.28), transparent 45%),
+    linear-gradient(180deg, var(--lift), var(--face));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), inset 0 0 0 3px rgba(255, 255, 255, 0.18), 0 2px 4px rgba(28, 19, 13, 0.4);
+  color: var(--ink-on);
+}
+.ach-mini svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35)); }
+.ach-mini--md { width: 3rem; }
+.ach-mini--lg { width: 4.5rem; }
+.ach-mini[data-tier="1"] { --face: var(--tier-bronze); --lift: var(--tier-bronze-lift); --ink-on: #3A2210; }
+.ach-mini[data-tier="2"] { --face: var(--tier-silver); --lift: var(--tier-silver-lift); --ink-on: #2F333A; }
+.ach-mini[data-tier="3"] { --face: var(--tier-gold); --lift: var(--tier-gold-lift); --ink-on: #4A3510; }
+.ach-mini[data-tier="4"] {
+  --ink-on: var(--gold-ink);
+  background: var(--veins), linear-gradient(180deg, var(--tier-marble), var(--tier-marble-vein));
+  box-shadow: inset 0 0 0 2px var(--gold), inset 0 0 0 4px var(--tier-marble), inset 0 0 0 5px var(--gold-line), 0 2px 6px rgba(28, 19, 13, 0.45);
+}
+.ach-mini[data-tier="secret"] { --face: var(--walnut-deep); --lift: var(--walnut-lift); --ink-on: var(--gold-line); }
+
+/* ---------- Unlock banner ---------- */
+/* Sits below the header at the right edge (phones: above the home indicator), never over the nav.
+   It leaves on its own after a few seconds; a tap sends it away sooner (js/shell.js adds .is-dismissed). */
+.ach-toast {
+  position: fixed; z-index: 200;
+  top: calc(5.25rem + env(safe-area-inset-top)); right: max(var(--gutter), env(safe-area-inset-right));
+  display: flex; align-items: center; gap: var(--s-4);
+  width: min(24rem, calc(100vw - 2rem));
+  padding: var(--s-3) var(--s-5) var(--s-3) var(--s-3);
+  background: var(--grain);
+  color: var(--paper-lift);
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 3px var(--walnut-deep), inset 0 0 0 4px var(--gold-line), 0 18px 40px -12px rgba(0, 0, 0, 0.7);
+  transform: translateX(calc(110% * var(--motion)));
+  opacity: 0;
+  cursor: pointer;
+  transition: transform calc(0.55s * var(--motion)) var(--ease-thud), opacity 0.3s;
+}
+.ach-toast.is-in { transform: none; opacity: 1; }
+.ach-toast.is-dismissed { opacity: 0; pointer-events: none; transform: translateX(calc(30% * var(--motion))); }
+@media (max-width: 720px) {
+  .ach-toast {
+    top: auto; left: max(var(--s-3), env(safe-area-inset-left)); right: max(var(--s-3), env(safe-area-inset-right));
+    bottom: calc(var(--s-3) + env(safe-area-inset-bottom));
+    width: auto;
+    transform: translateY(calc(140% * var(--motion)));
+  }
+  .ach-toast.is-dismissed { transform: translateY(calc(60% * var(--motion))); }
+  .ach-toast__link { display: inline-block; padding-block: var(--s-1); }
+}
+.ach-toast__text { display: grid; gap: 2px; min-width: 0; }
+.ach-toast__kicker { font-family: var(--font-sign); font-size: var(--t-xs); color: var(--gold-bright); letter-spacing: 0.04em; }
+.ach-toast__title { font-family: var(--font-carve); font-size: var(--t-md); font-weight: 700; letter-spacing: var(--carve-track); line-height: 1.15; }
+.ach-toast__link { font-family: var(--font-sign); font-size: var(--t-xs); color: var(--paper-deep); }
+.ach-toast__link:hover, .ach-toast__link:focus-visible { color: var(--gold-bright); }
+.ach-toast--secret {
+  background: radial-gradient(circle at 15% 50%, color-mix(in srgb, var(--wing-4) 55%, transparent), transparent 60%), var(--grain);
+  border-color: var(--gold-bright);
+}
+.ach-toast--secret .ach-toast__kicker { color: var(--paper-lift); }
+.ach-toast--secret .ach-mini { animation: ach-reveal calc(1.2s * var(--motion)) var(--ease-out) both; }
+@keyframes ach-reveal { from { filter: brightness(0) drop-shadow(0 0 0 transparent); } 60% { filter: brightness(1.6) drop-shadow(0 0 10px var(--gold-bright)); } to { filter: none; } }
+html[data-calm] .ach-toast--secret .ach-mini { animation: none; }
+
+/* ---------- Museum level bar (js/museum/progress-hud.js) ---------- */
+.mu-xp {
+  position: fixed; z-index: 30; left: var(--gutter); top: calc(64px + var(--s-3));
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px var(--s-3);
+  width: min(17rem, calc(100vw - 2 * var(--gutter)));
+  padding: var(--s-2) var(--s-3);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-edge);
+  color: var(--paper-lift);
+  font-family: var(--font-sign);
+}
+.mu-xp__rank { font-family: var(--font-carve); font-weight: 700; font-size: var(--t-base); color: var(--gold-bright); letter-spacing: var(--carve-track); }
+.mu-xp__num { justify-self: end; font-size: var(--t-xs); color: var(--paper-deep); font-variant-numeric: tabular-nums; }
+.mu-xp__bar { grid-column: 1 / -1; height: 6px; background: var(--walnut-deep); box-shadow: inset 0 0 0 1px var(--gold-line); overflow: hidden; }
+.mu-xp__bar span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, var(--gold), var(--gold-bright)); transition: width calc(0.8s * var(--motion)) var(--ease-out); }
+.mu-xp__next { font-size: var(--t-xs); color: var(--paper-deep); }
+.mu-xp__plaques { justify-self: end; display: inline-flex; align-items: center; gap: var(--s-1); font-size: var(--t-xs); color: var(--gold-bright); text-decoration: none; padding: 2px var(--s-1); }
+.mu-xp__plaques:hover, .mu-xp__plaques:focus-visible { text-decoration: underline; }
+.mu-xp__plaques .ach-mini { width: 1rem; }
+.mu-xp__pop {
+  position: absolute; right: var(--s-3); top: -2px;
+  font-weight: 800; font-size: var(--t-sm); color: var(--gold-bright); text-shadow: 0 1px 0 var(--walnut-deep);
+  pointer-events: none;
+  animation: mu-xp-pop calc(1.4s * var(--motion) + 0.6s) var(--ease-out) forwards;
+}
+@keyframes mu-xp-pop { from { opacity: 0; transform: translateY(6px); } 20% { opacity: 1; } 75% { opacity: 1; } to { opacity: 0; transform: translateY(calc(-18px * var(--motion))); } }
+
+/* Level-up ceremony: an engraved rank plaque slides in under gold light */
+.mu-levelup {
+  position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, rgba(237, 211, 138, 0.35), transparent 55%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.mu-levelup.is-in { opacity: 1; }
+.mu-levelup__plate {
+  display: grid; justify-items: center; gap: var(--s-1);
+  padding: var(--s-5) var(--s-7);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.35), transparent 40%), linear-gradient(180deg, var(--tier-gold-lift), var(--tier-gold));
+  color: #3A2810;
+  box-shadow: inset 0 0 0 2px #7A5A1E, inset 0 0 0 6px var(--tier-gold-lift), inset 0 0 0 7px #7A5A1E, 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 0 80px rgba(237, 211, 138, 0.5);
+  transform: translateY(calc(-60vh * var(--motion)));
+  transition: transform calc(0.8s * var(--motion)) var(--ease-thud);
+  text-align: center;
+}
+.mu-levelup.is-in .mu-levelup__plate { transform: none; }
+.mu-levelup__kicker { font-family: var(--font-sign); font-size: var(--t-sm); font-weight: 600; }
+.mu-levelup__name { font-family: var(--font-carve); font-size: var(--t-2xl); font-weight: 800; letter-spacing: 0.08em; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5), 0 -1px 0 rgba(0, 0, 0, 0.3); }
+/* Like the map and list, the bar waits behind the title card until the visitor enters */
+body.museum:not([data-started]) .mu-xp { visibility: hidden; }
+@media (max-width: 760px), (max-height: 500px) {
+  body.museum[data-open] .mu-xp { visibility: hidden; } /* the room sheet needs the whole screen */
+}
+/* Phones: one compact card in the top row under the bar, opposite the Map toggle (54px tall, like it):
+   rank and XP over the bar, the plaques link at the end. "Phones" in css/museum.css sets the row. */
+@media (max-width: 760px), (max-height: 500px) {
+  .mu-xp {
+    top: calc(3.5rem + env(safe-area-inset-top) + var(--s-2)); bottom: auto;
+    left: max(var(--s-3), env(safe-area-inset-left));
+    grid-template-columns: auto auto auto; grid-template-rows: 1fr auto auto 1fr; gap: 3px var(--s-2);
+    width: auto; max-width: calc(100vw - 2 * var(--s-3) - 66px - var(--s-2));
+    padding: 4px 4px 4px var(--s-2);
+    -webkit-backdrop-filter: none; backdrop-filter: none; /* no per-frame blur over the 3D view on phones */
+  }
+  .mu-xp__rank { grid-area: 2 / 1; font-size: var(--t-sm); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mu-xp__num { grid-area: 2 / 2; line-height: 1.1; }
+  .mu-xp__bar { grid-area: 3 / 1 / 4 / 3; }
+  .mu-xp__next { display: none; }
+  .mu-xp__plaques { grid-area: 1 / 3 / 5 / 4; align-self: stretch; min-height: 2.75rem; padding: 0 var(--s-2); border-left: 1px solid var(--gold-line); }
+  .ach-toast__link { display: inline-flex; align-items: center; min-height: 2.75rem; padding-block: 0; }
+  /* In the museum a plaque toast drops in under the bar, so the walk pad and tour control stay free */
+  body.museum:not([data-open]) .ach-toast { top: calc(3.5rem + env(safe-area-inset-top) + var(--s-2)); bottom: auto; transform: translateY(calc(-140% * var(--motion))); }
+  body.museum:not([data-open]) .ach-toast.is-in { transform: none; }
+  body.museum:not([data-open]) .ach-toast.is-dismissed { transform: translateY(calc(-60% * var(--motion))); }
+}
+
+/* ---------- Passport medal case ---------- */
+.ach-case {
+  display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: flex-start;
+  padding: var(--s-4) var(--s-5);
+  background: var(--grain);
+  box-shadow: inset 0 0 0 1px var(--gold), inset 0 0 0 4px var(--walnut-deep), inset 0 0 0 5px var(--gold-line), var(--shadow-plinth);
+  list-style: none; margin: 0;
+}
+.ach-case li { display: grid; justify-items: center; }
+.ach-case a { display: grid; justify-items: center; gap: 4px; text-decoration: none; color: var(--paper-deep); font-family: var(--font-sign); font-size: var(--t-xs); max-width: 5.5rem; text-align: center; }
+.ach-case a:hover, .ach-case a:focus-visible { color: var(--gold-bright); }
+.ach-case__empty { color: var(--paper-deep); font-family: var(--font-wall); margin: 0; }

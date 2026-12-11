@@ -1,0 +1,184 @@
+/* Freeplay: an arcade hall. Four game cabinets as wing-color blocks, a mastery board,
+   and a play screen where the room number is the big sign beside each question. */
+.fp { padding-block: var(--s-7) var(--s-8); }
+
+/* Hall header */
+.fp-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-5); margin-bottom: var(--s-6); }
+.fp-title { font-family: var(--font-sign); font-weight: 900; font-size: var(--t-3xl); line-height: 0.95; letter-spacing: -0.03em; }
+.fp-sub { margin-top: var(--s-2); color: var(--ink-soft); font-size: var(--t-md); max-width: 40ch; }
+.fp-stats { display: flex; gap: var(--s-2); margin: 0; }
+.fp-stat { padding: var(--s-2) var(--s-4); border: 1.5px solid var(--ink); border-radius: var(--r-sign); min-width: 6.5rem; }
+.fp-stat dt { font-size: var(--t-xs); font-weight: 600; color: var(--ink-faint); }
+.fp-stat dd { margin: 0; font-weight: 800; font-size: var(--t-lg); font-variant-numeric: tabular-nums; }
+
+/* Cabinets */
+.fp-cabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+.fp-cab {
+  display: grid; grid-template-rows: auto 1fr auto; align-content: stretch; gap: var(--s-3);
+  min-height: 14rem;
+  padding: var(--s-5) var(--s-5) var(--s-4);
+  text-align: left;
+  border: 0; border-radius: var(--r-paper);
+  color: var(--wing-ink);
+  cursor: pointer;
+  transition: transform calc(140ms * var(--motion)) var(--ease-out), box-shadow calc(140ms * var(--motion));
+}
+.fp-cab:hover { box-shadow: var(--shadow-lift); }
+.fp-cab:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.fp-cab--green { background: var(--wing-1); }
+.fp-cab--blue { background: var(--wing-2); }
+.fp-cab--lamp { background: var(--lamp); color: var(--ink); }
+.fp-cab--ink { background: var(--ink); }
+.fp-cab__name { font-weight: 900; font-size: clamp(1.5rem, 1rem + 1vw, 1.75rem); line-height: 1; letter-spacing: -0.02em; }
+.fp-cab__line { align-self: start; font-size: var(--t-base); line-height: 1.45; max-width: 24ch; }
+.fp-cab__meta { font-size: var(--t-sm); font-weight: 700; padding-top: var(--s-3); border-top: 1.5px solid currentColor; }
+.fp-cab--ink .fp-cab__meta { color: var(--lamp); }
+
+.fp-calm { display: inline-flex; align-items: center; gap: var(--s-2); margin-top: var(--s-5); font-size: var(--t-sm); font-weight: 600; cursor: pointer; }
+.fp-calm input { width: 1.1rem; height: 1.1rem; accent-color: var(--ink); }
+
+/* Mastery board */
+.fp-h2 { margin-top: var(--s-8); margin-bottom: var(--s-4); font-weight: 900; font-size: var(--t-xl); letter-spacing: -0.02em; }
+.fp-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.fp-wing { background: var(--paper-lift); border-radius: var(--r-paper); padding: var(--s-4); border-top: 8px solid var(--wing); }
+.fp-wing__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); margin-bottom: var(--s-2); }
+.fp-wing__head h3 { font-weight: 900; font-size: var(--t-md); color: var(--wing); }
+.fp-wing__head h3 span { display: block; font-weight: 500; font-size: var(--t-sm); color: var(--ink-soft); }
+.fp-wing__head strong { font-weight: 900; font-size: var(--t-lg); font-variant-numeric: tabular-nums; }
+.fp-meter { display: block; height: 8px; background: var(--paper-deep); border-radius: 4px; overflow: hidden; }
+.fp-meter__fill { display: block; height: 100%; background: var(--wing); min-width: 2px; }
+.fp-rooms { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: grid; gap: 2px; }
+.fp-room {
+  width: 100%;
+  display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 4.5rem; align-items: center; gap: var(--s-3);
+  padding: var(--s-2); text-align: left;
+  background: transparent; border: 0; border-radius: var(--r-sign);
+  font-size: var(--t-sm); cursor: pointer;
+}
+.fp-room:hover { background: var(--lamp-soft); }
+.fp-room:focus-visible { outline: 3px solid var(--lamp); outline-offset: 1px; }
+.fp-room__id { font-weight: 900; color: var(--wing); }
+.fp-room__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fp-room .fp-meter { height: 6px; }
+
+/* Play screen */
+.fp--play { padding-top: var(--s-5); }
+.fp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-bottom: var(--s-4); font-weight: 700; }
+.fp-bar__mode { font-weight: 900; font-size: var(--t-md); }
+.fp-bar__count { margin-left: auto; padding: var(--s-1) var(--s-3); background: var(--ink); color: var(--paper-lift); border-radius: var(--r-sign); font-variant-numeric: tabular-nums; }
+.fp-bar__xp { padding: var(--s-1) var(--s-3); background: var(--lamp); color: var(--ink); border-radius: var(--r-sign); font-variant-numeric: tabular-nums; }
+
+.fp-clock { height: 10px; background: var(--paper-deep); border-radius: 5px; overflow: hidden; margin-bottom: var(--s-4); }
+.fp-clock[hidden] { display: none; }
+.fp-clock__fill { display: block; height: 100%; width: 100%; background: var(--ink); }
+.fp-clock[data-low="true"] .fp-clock__fill { background: var(--wrong); }
+
+.fp-play { display: grid; grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.fp-plate {
+  display: grid; align-content: start; gap: var(--s-2);
+  padding: var(--s-5);
+  background: var(--wing); color: var(--wing-ink);
+  border-radius: var(--r-paper);
+  text-decoration: none;
+}
+.fp-plate:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.fp-plate__id { font-weight: 900; font-size: clamp(3.5rem, 2rem + 5vw, 6.5rem); line-height: 0.9; letter-spacing: -0.04em; }
+.fp-plate__title { font-weight: 700; font-size: var(--t-md); line-height: 1.2; }
+.fp-plate__concept { justify-self: start; margin-top: var(--s-3); padding: var(--s-1) var(--s-3); background: var(--paper-lift); color: var(--ink); border-radius: 999px; font-size: var(--t-sm); font-weight: 700; }
+.fp-card { max-width: none; background: var(--paper-lift); border-radius: var(--r-paper); box-shadow: var(--shadow-plinth); padding: clamp(1.25rem, 0.8rem + 2vw, 2.25rem); }
+.fp-card .quiz__q { font-weight: 700; }
+
+.fp-after { display: grid; gap: var(--s-4); justify-items: start; margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1.5px solid var(--rule); }
+.fp-after[hidden] { display: none; }
+.fp-verdict { font-weight: 900; font-size: var(--t-lg); }
+.fp-verdict--right { color: var(--right); }
+.fp-verdict--wrong { color: var(--wrong); }
+.fp-verdict span { font-size: var(--t-base); font-weight: 800; color: var(--ink); background: var(--lamp-soft); padding: 0 var(--s-2); border-radius: var(--r-sign); margin-left: var(--s-2); }
+.fp-why { max-width: var(--measure); line-height: var(--leading-wall); color: var(--ink-soft); }
+
+/* End screen */
+/* The score sits centered on its own, like a result card on a plinth */
+.fp--end { display: grid; justify-items: center; gap: var(--s-4); text-align: center; padding-block: var(--s-8); }
+.fp--end .fp-dots { justify-content: center; }
+.fp--end .btn-row { justify-content: center; }
+.fp--end .fp-sub { max-width: 44ch; margin-inline: auto; }
+.fp-score { font-weight: 900; font-size: clamp(3.5rem, 2rem + 6vw, 7rem); line-height: 0.9; letter-spacing: -0.04em; }
+.fp-dots { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; margin: 0; padding: 0; }
+.fp-dots li { width: 1.5rem; height: 1.5rem; border-radius: 50%; }
+.fp-dots .is-right { background: var(--right); }
+.fp-dots .is-wrong { background: transparent; border: 3px solid var(--wrong); }
+.fp .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .fp-cabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-board { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .fp-play { grid-template-columns: 1fr; }
+  .fp-plate { grid-template-columns: auto 1fr; align-items: center; gap: var(--s-2) var(--s-4); padding: var(--s-4); }
+  .fp-plate__id { font-size: 3rem; grid-row: span 2; }
+  .fp-plate__concept { margin-top: 0; }
+  .fp-cab { min-height: 11rem; }
+}
+@media (max-width: 480px) {
+  .fp-cabs { grid-template-columns: 1fr; }
+  .fp-cab { min-height: 0; }
+  .fp-stats { flex-wrap: wrap; }
+  .fp-stat { min-width: 0; flex: 1; }
+}
+
+/* ---------- Palace finish ---------- */
+/* The hall title is carved; the four modes are jewel-toned marble panels in gilt frames */
+.fp-title { font-family: var(--font-carve); font-weight: 600; letter-spacing: 0.03em; line-height: 1.05; text-shadow: 0 1px 0 rgba(255, 250, 240, 0.7); }
+.fp-sub { font-style: italic; }
+.fp-stat { border: 1px solid var(--gold-ink); background: var(--paper-lift); box-shadow: inset 0 0 0 3px var(--paper-lift), inset 0 0 0 4px var(--gold-line); }
+.fp-stat dt { font-family: var(--font-sign); }
+.fp-stat dd { font-family: var(--font-carve); font-weight: 700; }
+.fp-cab {
+  --cab: var(--walnut);
+  position: relative;
+  border-radius: var(--r-paper);
+  background:
+    var(--stone-veins),
+    linear-gradient(200deg, rgba(255, 255, 255, 0.10), transparent 40%),
+    radial-gradient(ellipse 120% 90% at 20% 0%, color-mix(in srgb, var(--cab) 78%, white), var(--cab) 55%, color-mix(in srgb, var(--cab) 62%, black));
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--cab) 70%, black), inset 0 0 0 6px var(--gold-line), var(--shadow-plinth);
+  color: var(--wing-ink);
+}
+.fp-cab:hover { box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--cab) 70%, black), inset 0 0 0 6px var(--gold), var(--shadow-lift); }
+.fp-cab--green { --cab: var(--wing-1); }
+.fp-cab--blue { --cab: var(--wing-2); }
+.fp-cab--lamp { --cab: var(--wing-3); color: var(--wing-ink); }
+.fp-cab--ink { --cab: #2E2018; }
+.fp-cab__name { font-family: var(--font-carve); font-weight: 600; letter-spacing: 0.04em; line-height: 1.05; color: var(--wing-ink); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45); }
+.fp-cab__line { font-family: var(--font-wall); font-style: italic; }
+.fp-cab__meta { font-family: var(--font-sign); font-weight: 600; border-top: 1px solid var(--gold-line); color: var(--gold-bright); }
+.fp-cab--ink .fp-cab__meta { color: var(--gold-bright); }
+.fp-calm input { accent-color: var(--walnut); }
+.fp-h2 { font-family: var(--font-carve); font-weight: 600; letter-spacing: 0.04em; }
+.fp-wing { background: var(--veins), var(--paper-lift); border-radius: var(--r-paper); border-top: 6px solid var(--wing); box-shadow: inset 0 0 0 1px var(--gold-line), var(--shadow-plinth); }
+.fp-wing__head h3 { font-family: var(--font-carve); font-weight: 700; letter-spacing: 0.04em; color: var(--wing-text); }
+.fp-wing__head h3 span { font-family: var(--font-wall); font-style: italic; letter-spacing: 0; font-weight: 400; }
+.fp-wing__head strong { font-family: var(--font-carve); font-weight: 700; }
+.fp-meter { border-radius: 0; box-shadow: inset 0 0 0 1px var(--rule); }
+.fp-room { font-family: var(--font-wall); }
+.fp-room__id { font-family: var(--font-carve); font-weight: 700; color: var(--wing-text); }
+.fp-bar__mode { font-family: var(--font-carve); font-weight: 700; letter-spacing: 0.04em; }
+.fp-bar__count { background: var(--walnut); color: var(--wing-ink); box-shadow: inset 0 0 0 1px var(--gold); font-family: var(--font-sign); }
+.fp-bar__xp { color: var(--walnut-deep); font-family: var(--font-sign); }
+.fp-clock { border-radius: 0; box-shadow: inset 0 0 0 1px var(--rule); }
+.fp-clock__fill { background: linear-gradient(90deg, #A4823A, var(--lamp)); }
+.fp-plate { background: var(--stone-veins), radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--wing) 80%, white), var(--wing) 60%); border: 1px solid var(--gold); box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--wing) 70%, black), inset 0 0 0 6px var(--gold-line); }
+.fp-plate__id { font-family: var(--font-carve); font-weight: 700; letter-spacing: 0.02em; color: var(--gold-bright); text-shadow: 0 -2px 0 rgba(0, 0, 0, 0.4); }
+.fp-plate__title { font-family: var(--font-carve); font-weight: 600; letter-spacing: 0.04em; }
+.fp-plate__concept { font-family: var(--font-sign); border-radius: 2px; background: var(--paper-lift); }
+.fp-card { background: var(--veins), var(--paper-lift); box-shadow: var(--frame-gilt), var(--shadow-plinth); }
+.fp-verdict, .fp-score { font-family: var(--font-carve); font-weight: 700; letter-spacing: 0.03em; }
+
+/* ---------- Phones: thumb-sized rows ---------- */
+@media (max-width: 720px), (pointer: coarse) {
+  .fp-room { min-height: 2.75rem; }
+  .fp-calm { min-height: 2.75rem; }
+  .fp-calm input { width: 1.375rem; height: 1.375rem; }
+}

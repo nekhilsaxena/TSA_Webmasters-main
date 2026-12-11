@@ -1,0 +1,133 @@
+{
+  "id": "II.1",
+  "wing": 2,
+  "title": "Prompt workshop",
+  "hook": "What makes a prompt good?",
+  "predict": {
+    "q": "Which prompt will most likely get useful study help?",
+    "options": [
+      "water cycle",
+      "Tell me about the water cycle.",
+      "I'm in 7th grade and have a quiz Friday. Explain the water cycle in 5 short steps, then quiz me.",
+      "WATER CYCLE NOW PLEASE!!!"
+    ],
+    "answer": 2
+  },
+  "wallText": [
+    "A chatbot only knows what you tell it. It doesn't know your grade or your class unless you say so.",
+    "A strong prompt says <strong>who</strong> you are, <strong>what</strong> you need, which <strong>details</strong> matter and what <strong>shape</strong> the answer should take, like a list or five questions.",
+    "If the answer misses, say why and ask again. Keep out private things like your address or passwords."
+  ],
+  "widget": {
+    "type": "builder",
+    "config": {
+      "task": "Write a prompt for Friday's water cycle quiz that says who you are, what you need and what shape the answer should take.",
+      "fields": [
+        {
+          "id": "prompt",
+          "label": "Your prompt",
+          "type": "textarea",
+          "placeholder": "I'm in ... and I need help with ..."
+        }
+      ],
+      "rules": [
+        {
+          "field": "prompt",
+          "test": "minWords",
+          "value": 20,
+          "pass": "Enough context.",
+          "hint": "Add detail. Aim for 20 words or more."
+        },
+        {
+          "field": "prompt",
+          "test": "includesAny",
+          "value": [
+            "grade",
+            "student",
+            "class",
+            "middle school",
+            "high school",
+            "I'm in",
+            "I am in"
+          ],
+          "pass": "You said who you are.",
+          "hint": "Say who you are, like \"I'm in 7th grade science.\""
+        },
+        {
+          "field": "prompt",
+          "test": "includesAny",
+          "value": [
+            "water cycle",
+            "evaporation",
+            "condensation",
+            "precipitation"
+          ],
+          "pass": "You named the topic.",
+          "hint": "Name the topic, like the water cycle or evaporation."
+        },
+        {
+          "field": "prompt",
+          "test": "includesAny",
+          "value": [
+            "list",
+            "steps",
+            "table",
+            "bullet",
+            "questions",
+            "quiz",
+            "sentences",
+            "words",
+            "short",
+            "example"
+          ],
+          "pass": "You asked for a shape.",
+          "hint": "Say what shape you want, like 5 steps or practice questions."
+        },
+        {
+          "field": "prompt",
+          "test": "includesAny",
+          "value": [
+            "quiz me",
+            "test me",
+            "ask me",
+            "check my",
+            "one at a time",
+            "explain",
+            "simple"
+          ],
+          "pass": "You asked it to explain or quiz you.",
+          "hint": "Ask it to explain simply or quiz you."
+        }
+      ],
+      "passAt": 4,
+      "example": "I'm in 7th grade and have a science quiz on the water cycle on Friday. Explain evaporation, condensation and precipitation in 5 short steps with an everyday example for each. Then quiz me with 3 questions, one at a time."
+    }
+  },
+  "check": {
+    "q": "Your first prompt got an answer that's way too hard to follow. What's the best next step?",
+    "options": [
+      "Give up. AI can't help with this",
+      "Reply: \"Explain that again for a 7th grader, with an example.\"",
+      "Copy the hard answer into your notes anyway",
+      "Ask the exact same question again"
+    ],
+    "answer": 1,
+    "why": "Telling the chatbot what didn't work, and who it's for, usually fixes the next answer."
+  },
+  "card": {
+    "title": "Context",
+    "back": "Say who you are, what you need and what shape you want, then follow up."
+  },
+  "sources": [
+    {
+      "title": "Prompt engineering",
+      "publisher": "OpenAI API documentation",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    },
+    {
+      "title": "Prompt engineering overview",
+      "publisher": "Anthropic documentation",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+  ]
+}

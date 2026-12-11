@@ -1,0 +1,175 @@
+/* Glassbox design tokens. Every color on the site comes from here. */
+:root {
+  /* A classical marble palace: Portland stone walls, ivory marble plates, walnut ink */
+  --paper: #DCD3C4;        /* stone wall behind everything */
+  --paper-deep: #C9BDA8;   /* darker stone: plinth sides, tracks, insets */
+  --paper-lift: #EFEAE0;   /* ivory marble: panels, plinth tops, card faces */
+  --ink: #241811;          /* walnut ink */
+  --ink-soft: #4A3A2D;     /* secondary text */
+  --ink-faint: #5E4C3D;    /* captions, 5.6:1 on --paper */
+  --rule: rgba(60, 40, 22, 0.16);
+  --rule-strong: rgba(60, 40, 22, 0.42);
+
+  /* Walnut paneling and antique gold trim */
+  --walnut: #2E2018;
+  --walnut-deep: #1C130D;
+  --walnut-lift: #3D2B20;
+  --gold: #C3A050;         /* trim, rules, highlights on walnut */
+  --gold-bright: #DDBF74;  /* gold text on walnut */
+  --gold-ink: #6E5016;     /* gold text on stone and marble, AA */
+  --gold-line: rgba(195, 160, 80, 0.55);
+
+  /* Wings: jewel tones set into the marble */
+  --wing-1: #11654A;       /* How It Works: emerald */
+  --wing-2: #1F3C86;       /* Learning With It: sapphire */
+  --wing-3: #8A1C2E;       /* Living With It: garnet */
+  --wing-4: #5B2E86;       /* The Lab (upstairs): amethyst */
+  --wing: var(--ink);      /* the current wing, switched by [data-wing] */
+  --wing-ink: #F3ECDD;     /* text on a wing color */
+  --wing-text: var(--wing);/* the wing color when used as text (lightened on walnut) */
+
+  /* Plaque tiers (achievements): cast bronze, silver, gilt, and marble with a gold inlay */
+  --tier-plaster: #A79C8E;
+  --tier-plaster-deep: #7E7466;
+  --tier-bronze: #9A6236;
+  --tier-bronze-lift: #C98C55;
+  --tier-silver: #A9AEB5;
+  --tier-silver-lift: #E4E7EA;
+  --tier-gold: #B8913A;
+  --tier-gold-lift: #EDD38A;
+  --tier-marble: #F4F0E8;
+  --tier-marble-vein: #CFC6B6;
+
+  /* The one highlight: "you are here", the gold punch, focus */
+  --lamp: #C9A24E;
+  --lamp-soft: rgba(201, 162, 78, 0.2);
+  --focus: #7A5716;        /* focus ring on stone and marble */
+
+  /* Feedback */
+  --right: #1A6E4E;
+  --wrong: #9A2433;
+
+  /* Walnut glass panels over the 3D museum */
+  --glass: rgba(34, 23, 16, 0.9);
+  --glass-edge: rgba(195, 160, 80, 0.6);
+  --glass-blur: 16px;
+
+  /* Surfaces drawn with gradients only */
+  --veins:
+    linear-gradient(118deg, transparent 0 31%, rgba(110, 92, 70, 0.10) 31.4%, transparent 32.6%, transparent 100%),
+    linear-gradient(104deg, transparent 0 57%, rgba(110, 92, 70, 0.08) 57.3%, transparent 58.1%, transparent 100%),
+    linear-gradient(141deg, transparent 0 72%, rgba(255, 255, 255, 0.22) 72.4%, transparent 74%, transparent 100%),
+    linear-gradient(27deg, transparent 0 18%, rgba(110, 92, 70, 0.06) 18.3%, transparent 19.4%, transparent 100%);
+  --grain:
+    repeating-linear-gradient(92deg, rgba(255, 220, 170, 0.025) 0 1px, transparent 1px 5px, rgba(0, 0, 0, 0.05) 5px 6px, transparent 6px 11px),
+    linear-gradient(180deg, var(--walnut-lift), var(--walnut) 40%, var(--walnut-deep));
+  --stone-veins:
+    linear-gradient(122deg, transparent 0 40%, rgba(195, 160, 80, 0.07) 40.3%, transparent 41.5%, transparent 100%),
+    linear-gradient(97deg, transparent 0 66%, rgba(255, 240, 210, 0.05) 66.2%, transparent 67.4%, transparent 100%),
+    linear-gradient(150deg, transparent 0 20%, rgba(255, 240, 210, 0.04) 20.3%, transparent 21.6%, transparent 100%);
+
+  /* Type: carved inscriptions, a Caslon book face, a plain face for controls */
+  --font-carve: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-wall: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+  --font-sign: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+
+  /* Classical scale (Bringhurst): 12 14 17 21 24 30 36 48 60 72 */
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-base: 1.0625rem;
+  --t-md: 1.3125rem;
+  --t-lg: 1.5rem;
+  --t-xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --t-2xl: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+  --t-3xl: clamp(2.5rem, 1.5rem + 4.2vw, 4.5rem);
+  --leading-wall: 1.65;
+  --leading-sign: 1.25;
+  --measure: 62ch;
+  --carve-track: 0.06em;
+
+  /* Space (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: 7rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --page-max: 76rem;
+
+  /* Shape: carved stone is crisp; frames are mitred, not rounded */
+  --r-sign: 2px;
+  --r-paper: 3px;
+  --shadow-plinth: 0 1px 0 rgba(36, 24, 17, 0.12), 0 22px 34px -24px rgba(36, 24, 17, 0.6);
+  --shadow-lift: 0 2px 0 rgba(36, 24, 17, 0.14), 0 16px 24px -14px rgba(36, 24, 17, 0.55);
+  /* a gilt frame: hairline gold, a dark reveal, a second gold line */
+  --frame-gilt: inset 0 0 0 1px var(--gold-line), inset 0 0 0 4px var(--paper-lift), inset 0 0 0 5px rgba(195, 160, 80, 0.35);
+
+  /* Lessons (Learn step): the ivory marble reading leaf, with its own ink */
+  --marble: #EFEAE0;
+  --marble-deep: #E2DACB;
+  --marble-ink: #241811;
+  --marble-ink-soft: #4A3A2D;
+  --marble-ink-faint: #5E4C3D;
+  --walnut-ink: #F1E9D8;  /* light text on walnut: term definitions, the video poster */
+
+  /* Lesson comics: flat illustration colors (js/learn/comic.js reads these) */
+  --cm-ink: #2A1C14;
+  --cm-paper: #FFFCF4;
+  --cm-caption: #F2E1A6;
+  --cm-mouth: #6E2422;
+  --cm-blush: #E3846F;
+  --cm-sweat: #9CCBEA;
+  --cm-skin-1: #8A5A3C;   /* Maya */
+  --cm-skin-2: #F0C8A2;   /* Leo */
+  --cm-skin-3: #B7784C;   /* teacher */
+  --cm-skin-4: #E6B48C;   /* parent */
+  --cm-hair-1: #21150E;
+  --cm-hair-2: #8C4A22;
+  --cm-hair-3: #5A534D;
+  --cm-hair-4: #4B2D1A;
+  --cm-maya: #D99A2B;     /* ochre sweater */
+  --cm-maya-2: #1F7A72;   /* teal collar */
+  --cm-leo: #3C5FA8;      /* blue hoodie */
+  --cm-leo-2: #2A4580;
+  --cm-teacher: #6E3E6A;  /* plum cardigan */
+  --cm-parent: #7B843E;   /* olive sweater */
+  --cm-shirt: #F7F3EA;
+  --cm-bot: #EAE0C8;      /* ivory body */
+  --cm-screen: #1B2522;
+  --cm-glow: #9BEBD0;
+  --cm-wall-class: #CFD8C3;
+  --cm-board: #2F4A3E;
+  --cm-wood: #A36D40;
+  --cm-wood-dark: #6E4527;
+  --cm-floor: #C49A6C;
+  --cm-wall-bed: #D9CDE0;
+  --cm-night: #283462;
+  --cm-moon: #F5E7B2;
+  --cm-wall-lib: #E3D2B3;
+  --cm-wall-lab: #D3E2E5;
+  --cm-glass: #C6E6EA;
+  --cm-steel: #5E6B70;
+  --cm-wall-court: #CDB48D;
+  --cm-wall-kitchen: #F1DFBA;
+  --cm-tile: #FBF6EA;
+  --cm-phone: #22262C;
+
+  /* Motion */
+  --motion: 1;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-thud: cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+[data-wing="1"] { --wing: var(--wing-1); --wing-text: var(--wing-1); }
+[data-wing="2"] { --wing: var(--wing-2); --wing-text: var(--wing-2); }
+[data-wing="3"] { --wing: var(--wing-3); --wing-text: var(--wing-3); }
+[data-wing="4"] { --wing: var(--wing-4); --wing-text: var(--wing-4); }
+
+html[data-calm] { --motion: 0; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0; }
+}

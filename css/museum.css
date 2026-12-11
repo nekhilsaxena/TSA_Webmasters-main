@@ -1,0 +1,569 @@
+/* The 3D museum (index.html): full-screen canvas with a walnut-and-gold HUD on top. */
+body.museum {
+  display: block;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--walnut-deep);
+  overscroll-behavior: none;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.mu-canvas {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+
+/* ---------- Top bar ---------- */
+.mu-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  display: flex; align-items: center; gap: var(--s-5);
+  padding: var(--s-3) var(--gutter);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--gold);
+  box-shadow: 0 3px 0 rgba(20, 13, 8, 0.7), 0 4px 0 var(--gold-line);
+}
+.mu-mark {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  color: var(--gold-bright); text-decoration: none;
+  font-family: var(--font-carve); font-weight: 700; font-size: var(--t-md); letter-spacing: 0.12em;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+}
+.mu-mark svg { width: 26px; height: 26px; color: var(--gold); }
+.mu-links { display: flex; gap: var(--s-1); margin-right: auto; }
+.mu-links a, .mu-tool {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: 40px; padding: 0 var(--s-3);
+  border-radius: var(--r-sign);
+  color: var(--wing-ink); text-decoration: none;
+  font: 500 var(--t-sm)/1 var(--font-sign);
+}
+.mu-links a:hover, .mu-tool:hover { background: rgba(195, 160, 80, 0.14); color: var(--gold-bright); }
+.mu-tools { display: flex; gap: var(--s-2); align-items: center; }
+.mu-tool { background: transparent; border: 1px solid var(--gold-line); cursor: pointer; }
+.mu-tool svg { width: 15px; height: 15px; }
+.mu-tool[aria-pressed="true"] { background: var(--gold); color: var(--walnut-deep); border-color: var(--gold); }
+.mu-tool--plain { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.mu-menu { display: none; }
+
+/* ---------- Minimap ---------- */
+.mu-map {
+  position: fixed; z-index: 30;
+  top: calc(64px + var(--s-3)); right: var(--gutter);
+  width: 196px; padding: var(--s-2);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--gold);
+  border-radius: var(--r-paper);
+  box-shadow: inset 0 0 0 3px rgba(20, 13, 8, 0.9), inset 0 0 0 4px var(--gold-line), 0 16px 24px -14px rgba(0, 0, 0, 0.7);
+}
+.mu-map { width: 216px; }
+.mu-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mu-map__area { cursor: pointer; outline: none; }
+.mu-map__shape { fill: var(--paper-deep); stroke: var(--gold); stroke-width: 0.5; stroke-linejoin: round; transition: fill 160ms; }
+.mu-map__area--w1 .mu-map__shape { fill: var(--wing-1); }
+.mu-map__area--w2 .mu-map__shape { fill: var(--wing-2); }
+.mu-map__area--w3 .mu-map__shape { fill: var(--wing-3); }
+.mu-map__area--w4 .mu-map__shape { fill: var(--wing-4); }
+.mu-map__upper { stroke-dasharray: 1.6 1; }
+.mu-map__step { stroke: var(--gold-line); stroke-width: 0.35; fill: none; pointer-events: none; }
+.mu-map__desk { fill: var(--walnut-deep); stroke: var(--gold); stroke-width: 0.4; pointer-events: none; }
+.mu-map__area text { fill: var(--wing-ink); font: 700 5px var(--font-carve); pointer-events: none; }
+.mu-map__area text.mu-map__note { fill: var(--gold-bright); font: italic 600 4.2px var(--font-wall); }
+.mu-map__area:hover .mu-map__shape, .mu-map__area.is-here .mu-map__shape { stroke-width: 1.2; }
+.mu-map__area--lobby:hover .mu-map__shape { fill: var(--paper-lift); }
+.mu-map__area:focus-visible .mu-map__shape { stroke: var(--lamp); stroke-width: 1.8; }
+.mu-map__box { fill: var(--walnut-deep); stroke: var(--gold); stroke-width: 0.4; pointer-events: none; }
+.mu-map__you { pointer-events: none; }
+.mu-map__you circle { fill: var(--lamp); stroke: var(--walnut-deep); stroke-width: 0.7; }
+.mu-map__cone { fill: var(--lamp); opacity: 0.55; }
+/* [walk] collapsible on phones (upright or sideways): a "Map" toggle opens the plan */
+.mu-map__toggle { display: none; }
+@media (max-width: 760px), (max-height: 500px) {
+  .mu-map { width: auto; padding: 4px; }
+  .mu-map__toggle {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-3);
+    border: 1px solid var(--gold-line); border-radius: var(--r-sign);
+    background: var(--walnut); color: var(--wing-ink); font: 700 var(--t-sm)/1 var(--font-sign); cursor: pointer;
+  }
+  .mu-map__toggle[aria-expanded="true"] { background: var(--gold); color: var(--walnut-deep); }
+  .mu-map:not(.is-open) .mu-map__plan { display: none; }
+  .mu-map.is-open .mu-map__plan { width: min(220px, 60vw); margin-top: 4px; }
+}
+
+/* ---------- Exhibit list ---------- */
+.mu-list {
+  position: fixed; z-index: 30;
+  left: var(--gutter); bottom: var(--gutter);
+  width: min(340px, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100dvh - 64px - 2 * var(--gutter));
+  display: flex; flex-direction: column;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--wing-ink);
+  border: 1px solid var(--gold);
+  border-radius: var(--r-paper);
+  box-shadow: inset 0 0 0 3px rgba(20, 13, 8, 0.9), inset 0 0 0 4px var(--gold-line), 0 16px 24px -14px rgba(0, 0, 0, 0.7);
+  outline: none;
+}
+.mu-list__head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+  padding: var(--s-3) var(--s-3) var(--s-2) var(--s-4);
+  border-bottom: 1px solid var(--gold-line);
+}
+.mu-here { margin: 0; font: 600 var(--t-base)/1.2 var(--font-carve); letter-spacing: 0.05em; color: var(--gold-bright); }
+.mu-tabs { display: flex; gap: 2px; flex: none; }
+.mu-tabs button {
+  min-width: 34px; height: 30px; padding: 0 6px;
+  border: 0; border-radius: var(--r-sign);
+  background: rgba(195, 160, 80, 0.14); color: var(--wing-ink);
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+  font: 700 var(--t-xs)/1 var(--font-carve); cursor: pointer;
+}
+.mu-tabs button.w1[aria-pressed="true"] { background: var(--wing-1); color: var(--wing-ink); }
+.mu-tabs button.w2[aria-pressed="true"] { background: var(--wing-2); color: var(--wing-ink); }
+.mu-tabs button.w3[aria-pressed="true"] { background: var(--wing-3); color: var(--wing-ink); }
+.mu-tabs button[data-zone="lobby"][aria-pressed="true"] { background: var(--gold); color: var(--walnut-deep); }
+.mu-items { list-style: none; margin: 0; padding: var(--s-2); overflow-y: auto; }
+.mu-item {
+  display: flex; align-items: center; gap: var(--s-3);
+  width: 100%; min-height: 44px; padding: var(--s-1) var(--s-2);
+  border: 0; border-radius: var(--r-sign);
+  background: transparent; color: var(--wing-ink); text-align: left; cursor: pointer;
+  font: 400 var(--t-sm)/1.25 var(--font-wall);
+}
+.mu-item:hover { background: rgba(195, 160, 80, 0.14); }
+.mu-item__text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.mu-item__title { font-weight: 700; }
+.mu-item__note { color: #B9AA8F; font-style: italic; font-size: var(--t-xs); }
+.mu-chip {
+  flex: none; display: inline-grid; place-items: center;
+  min-width: 40px; height: 32px; padding: 0 6px;
+  border-radius: var(--r-sign);
+  background: var(--walnut-lift); color: var(--wing-ink);
+  box-shadow: inset 0 0 0 1px var(--gold);
+  font: 700 var(--t-xs)/1 var(--font-carve); letter-spacing: 0.04em;
+}
+.mu-item--w1 .mu-chip, .mu-chip--w1 { background: var(--wing-1); }
+.mu-item--w2 .mu-chip, .mu-chip--w2 { background: var(--wing-2); }
+.mu-item--w3 .mu-chip, .mu-chip--w3 { background: var(--wing-3); }
+.mu-item--desk .mu-chip, .mu-chip--desk { background: var(--lamp); color: var(--walnut-deep); font-weight: 700; }
+.mu-item--back .mu-chip { background: transparent; border: 1px solid var(--rule-strong); }
+.mu-item--back .mu-chip::before { content: ""; width: 9px; height: 9px; border-left: 2px solid var(--gold-bright); border-bottom: 2px solid var(--gold-bright); transform: translateX(2px) rotate(45deg); }
+.mu-done {
+  flex: none; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--lamp);
+  -webkit-mask: none;
+  position: relative;
+}
+.mu-done::after {
+  content: ""; position: absolute; left: 6px; top: 3px; width: 5px; height: 10px;
+  border: solid var(--walnut-deep); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+/* ---------- Hover label ---------- */
+.mu-tip {
+  position: fixed; left: 0; top: 0; z-index: 70;
+  display: flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2) var(--s-3) var(--s-2) var(--s-2);
+  background: var(--walnut); color: var(--wing-ink);
+  border: 1px solid var(--gold);
+  border-radius: var(--r-sign);
+  box-shadow: inset 0 0 0 3px var(--walnut), inset 0 0 0 4px var(--gold-line), var(--shadow-lift);
+  pointer-events: none;
+  max-width: 300px;
+}
+.mu-tip[hidden] { display: none; }
+.mu-tip__text { display: flex; flex-direction: column; font-size: var(--t-sm); line-height: 1.25; }
+.mu-tip__text strong { font-family: var(--font-carve); font-weight: 600; letter-spacing: 0.04em; color: var(--gold-bright); }
+.mu-tip__text span { color: #B9AA8F; font-family: var(--font-wall); font-style: italic; font-size: var(--t-xs); }
+
+/* ---------- Hint ---------- */
+.mu-hint {
+  position: fixed; z-index: 20; left: 50%; bottom: var(--gutter);
+  transform: translateX(-50%);
+  margin: 0; padding: var(--s-2) var(--s-4);
+  background: var(--walnut); color: var(--wing-ink);
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  font: 500 var(--t-sm)/1.3 var(--font-sign);
+  white-space: nowrap;
+  transition: opacity calc(400ms * var(--motion)) var(--ease-out);
+}
+.mu-hint.is-gone { opacity: 0; pointer-events: none; }
+body:not([data-started]) .mu-hint,
+body:not([data-started]) .mu-map,
+body:not([data-started]) .mu-list { visibility: hidden; }
+
+/* While a room panel is open, keep the view clear */
+body[data-open] .mu-map,
+body[data-open] .mu-list,
+body[data-open] .mu-hint { opacity: 0; visibility: hidden; }
+
+/* ---------- Tour control: Prev / current stop / Next (bottom centre) ---------- */
+.mu-tour {
+  position: fixed; z-index: 35; left: 50%; bottom: var(--gutter);
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--rule);
+  border-radius: var(--r-paper);
+  box-shadow: var(--shadow-lift);
+  max-width: calc(100vw - 2 * var(--gutter));
+}
+.mu-tour__btn {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  min-width: 112px; min-height: 52px; padding: 0 var(--s-4);
+  border: 0; border-radius: var(--r-sign);
+  background: var(--ink); color: var(--paper-lift);
+  font: 800 var(--t-base)/1 var(--font-sign);
+  cursor: pointer;
+}
+.mu-tour__btn--next { justify-content: flex-end; }
+.mu-tour__btn:hover { background: #000; }
+.mu-tour__btn:disabled { opacity: 0.35; cursor: default; }
+.mu-tour__arrow {
+  width: 10px; height: 10px; flex: none;
+  border-left: 3px solid currentColor; border-bottom: 3px solid currentColor;
+  transform: rotate(45deg); margin-left: 4px;
+}
+.mu-tour__btn--next .mu-tour__arrow { order: 2; transform: rotate(-135deg); margin: 0 4px 0 0; }
+.mu-tour__stop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 200px; max-width: 300px; margin: 0; padding: 0 var(--s-3);
+  text-align: center;
+}
+.mu-tour__kicker { color: color-mix(in srgb, var(--wing-ink) 72%, transparent); font: 600 var(--t-xs)/1.2 var(--font-sign); }
+.mu-tour__name {
+  color: var(--wing-ink);
+  font: 800 var(--t-base)/1.2 var(--font-sign); letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+/* the hint sits just above the tour control */
+.mu-hint { bottom: calc(var(--gutter) + 86px); }
+body:not([data-started]) .mu-tour { visibility: hidden; }
+body[data-open] .mu-tour { opacity: 0; visibility: hidden; }
+@media (max-width: 1100px) {
+  .mu-tour { left: auto; right: var(--gutter); transform: none; }
+  .mu-tour__stop { min-width: 140px; max-width: 200px; }
+}
+/* Phones: see "Phones" at the end of this file */
+
+/* ---------- Title card ---------- */
+.mu-card {
+  position: fixed; inset: 0; z-index: 80;
+  display: grid; align-items: end;
+  padding: var(--gutter);
+  background: linear-gradient(90deg, rgba(28, 19, 13, 0.96) 0%, rgba(28, 19, 13, 0.86) 46%, rgba(28, 19, 13, 0.2) 100%);
+  color: var(--wing-ink);
+}
+.mu-card[hidden] { display: none; }
+.mu-card__inner { max-width: 44rem; padding-bottom: clamp(1rem, 6vh, 5rem); padding-left: clamp(0rem, 3vw, 3rem); }
+.mu-card__wings { display: flex; gap: 6px; margin-bottom: var(--s-5); }
+.mu-card__wings span { width: 56px; height: 10px; box-shadow: inset 0 0 0 1px var(--gold); }
+.mu-card__wings .w1 { background: var(--wing-1); }
+.mu-card__wings .w2 { background: var(--wing-2); }
+.mu-card__wings .w3 { background: var(--wing-3); }
+.mu-card__title {
+  margin: 0;
+  font: 600 clamp(3.25rem, 1.5rem + 8vw, 8.5rem)/0.95 var(--font-carve);
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
+  text-shadow: 0 -2px 0 rgba(0, 0, 0, 0.6), 0 2px 0 rgba(255, 230, 170, 0.08);
+}
+.mu-card__title::after { content: ""; display: block; width: 8rem; height: 6px; margin-top: 0.25em; border-block: 1px solid var(--gold); }
+.mu-card__line {
+  margin: var(--s-4) 0 var(--s-6);
+  font: italic 400 var(--t-xl)/1.3 var(--font-wall);
+  letter-spacing: 0;
+  color: #D9CDB6;
+  max-width: 22ch;
+}
+.mu-card__enter {
+  min-height: 56px; padding: 0 var(--s-6);
+  border: 1px solid #F0DA9E; border-radius: 3px;
+  background: linear-gradient(180deg, #E4CA88, var(--gold) 55%, #A4823A); color: var(--walnut-deep);
+  box-shadow: inset 0 0 0 2px rgba(255, 240, 200, 0.2), 0 2px 0 rgba(0, 0, 0, 0.4);
+  font: 600 var(--t-md)/1 var(--font-sign);
+  cursor: pointer;
+}
+.mu-card__enter:hover { filter: brightness(1.08); }
+.mu-card__enter:disabled { opacity: 0.4; cursor: progress; }
+.mu-card__load {
+  display: flex; align-items: center; gap: var(--s-3);
+  margin-top: var(--s-4);
+  color: #B9AA8F; font-size: var(--t-sm);
+}
+.mu-card__bar {
+  --p: 0;
+  width: 120px; height: 4px; background: rgba(195, 160, 80, 0.25);
+  position: relative; overflow: hidden;
+}
+.mu-card__bar::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--lamp);
+  transform-origin: left; transform: scaleX(var(--p));
+  transition: transform calc(300ms * var(--motion));
+}
+html[data-museum="ready"] .mu-card__load { visibility: hidden; }
+.mu-card__alt {
+  display: inline-block; margin-top: var(--s-3);
+  color: var(--wing-ink); font-size: var(--t-sm); font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+/* Focus that reads on walnut */
+.museum :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+
+/* ---------- Black Box card (js/museum/blackbox.js) ---------- */
+.mu-boxcard {
+  position: fixed; z-index: 45;
+  right: var(--gutter); bottom: calc(var(--gutter) + 84px);
+  width: min(360px, calc(100vw - 2 * var(--gutter)));
+  padding: var(--s-5);
+  background: var(--veins), var(--paper-lift); color: var(--ink);
+  border: 1px solid var(--gold);
+  border-radius: var(--r-paper);
+  box-shadow: var(--frame-gilt), var(--shadow-lift);
+  animation: mu-boxcard-in calc(320ms * var(--motion)) var(--ease-out) both;
+}
+.mu-boxcard[hidden] { display: none; }
+@keyframes mu-boxcard-in { from { opacity: 0; transform: translateY(12px); } }
+.mu-boxcard--finale { background: var(--stone-veins), var(--grain); color: var(--wing-ink); border-color: var(--gold); box-shadow: inset 0 0 0 3px var(--walnut-deep), inset 0 0 0 4px var(--gold-line), var(--shadow-lift); }
+.mu-boxcard__pips { display: flex; gap: 6px; margin-bottom: var(--s-4); }
+.mu-boxcard__pip {
+  display: inline-grid; place-items: center;
+  width: 40px; height: 28px; border-radius: var(--r-sign);
+  border: 2px solid var(--rule-strong); color: var(--ink-faint);
+  font: 900 var(--t-xs)/1 var(--font-sign);
+}
+.mu-boxcard__pip.is-open { border-color: transparent; color: var(--wing-ink); }
+.mu-boxcard__pip.w1.is-open { background: var(--wing-1); }
+.mu-boxcard__pip.w2.is-open { background: var(--wing-2); }
+.mu-boxcard__pip.w3.is-open { background: var(--wing-3); }
+.mu-boxcard__title { margin: 0 var(--s-6) var(--s-2) 0; font: 600 var(--t-lg)/1.15 var(--font-carve); letter-spacing: 0.04em; }
+.mu-boxcard--finale .mu-boxcard__title { font-size: var(--t-xl); color: var(--lamp); }
+.mu-boxcard__text { margin: 0 0 var(--s-4); font-size: var(--t-sm); line-height: 1.45; }
+.mu-boxcard--status .mu-boxcard__text { color: var(--ink-soft); }
+.mu-boxcard__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.mu-boxcard--finale .btn { background: var(--lamp); border-color: var(--lamp); color: var(--ink); }
+.mu-boxcard--finale .btn--ghost { background: transparent; border-color: var(--paper-lift); color: var(--paper-lift); }
+.mu-boxcard--finale .btn--ghost:hover { background: var(--paper-lift); color: var(--ink); }
+.mu-boxcard__close {
+  position: absolute; top: var(--s-3); right: var(--s-3);
+  width: 36px; height: 36px; border: 0; border-radius: var(--r-sign);
+  background: transparent; color: inherit; cursor: pointer;
+}
+.mu-boxcard__close:hover { background: var(--rule); }
+.mu-boxcard__close::before, .mu-boxcard__close::after {
+  content: ""; position: absolute; left: 10px; top: 17px; width: 16px; height: 2px; background: currentColor;
+}
+.mu-boxcard__close::before { transform: rotate(45deg); }
+.mu-boxcard__close::after { transform: rotate(-45deg); }
+body[data-open] .mu-boxcard { display: none; }
+
+/* ---------- [perf] "Running slowly?" offer (hud.js), under the top bar ---------- */
+.mu-perfhint {
+  position: fixed; z-index: 46;
+  right: var(--gutter); bottom: calc(var(--gutter) + 84px);
+  width: min(17rem, calc(100vw - 2 * var(--gutter)));
+  display: grid; gap: var(--s-2);
+  padding: var(--s-3);
+  background: var(--glass); color: var(--wing-ink);
+  border: 1px solid var(--gold); border-radius: var(--r-sign);
+  box-shadow: inset 0 0 0 3px var(--walnut-deep), inset 0 0 0 4px var(--gold-line), var(--shadow-lift);
+}
+.mu-perfhint__text { margin: 0; font: 600 var(--t-sm)/1.35 var(--font-sign); color: var(--gold-bright); }
+.mu-perfhint__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.mu-perfhint .btn { background: var(--gold); border-color: var(--gold); color: var(--walnut-deep); }
+.mu-perfhint .btn:hover { background: var(--gold-bright); border-color: var(--gold-bright); }
+.mu-perfhint .btn--ghost { background: transparent; border-color: var(--gold-line); color: var(--wing-ink); }
+.mu-perfhint .btn--ghost:hover { background: rgba(195, 160, 80, 0.14); color: var(--gold-bright); }
+.mu-perfhint :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+body[data-open] .mu-perfhint { display: none; }
+
+/* ---------- [walk] Walk pad: forward, back, turn left and right (bottom left; the exhibit list sits above it) ---------- */
+.mu-walk {
+  position: fixed; z-index: 34; left: var(--gutter); bottom: var(--gutter);
+  display: grid; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(2, 40px); gap: 4px;
+  padding: 6px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--gold-line);
+  border-radius: var(--r-paper);
+  box-shadow: var(--shadow-lift);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.mu-walk__btn {
+  display: grid; place-items: center; padding: 0;
+  border: 1px solid var(--gold-line); border-radius: var(--r-sign);
+  background: var(--walnut); color: var(--gold-bright);
+  cursor: pointer; touch-action: none;
+}
+.mu-walk__btn svg { width: 18px; height: 18px; }
+.mu-walk__btn:hover { background: #000; }
+.mu-walk__btn.is-held { background: var(--gold); color: var(--walnut-deep); border-color: var(--gold); }
+.mu-walk__btn--l { grid-area: 2 / 1; }
+.mu-walk__btn--f { grid-area: 1 / 2; }
+.mu-walk__btn--r { grid-area: 2 / 3; }
+.mu-walk__btn--b { grid-area: 2 / 2; }
+.mu-list { bottom: calc(var(--gutter) + 104px); max-height: calc(100dvh - 64px - 2 * var(--gutter) - 104px); }
+body:not([data-started]) .mu-walk { visibility: hidden; }
+body[data-open] .mu-walk { opacity: 0; visibility: hidden; }
+/* Phones: see "Phones" below */
+
+/* ---------- Phones ---------- */
+/* The whole phone HUD in one place, last so it wins over the desktop rules above.
+   Top row, under the compact bar: the progress card (left, css/achievements.css) and hud.js's Map toggle (right).
+   Bottom row: the walk pad (left) and the tour control beside it, with the exhibit drawer (toggle added by
+   js/museum-phone.js) just above. Every edge keeps clear of the notch and the home bar. */
+.mu-list__toggle { display: none; }
+.mu-links a, .mu-tool { white-space: nowrap; }
+/* [perf] Mid-width screens: Calm and Low performance show their icons only (the name stays for screen readers) */
+@media (min-width: 761px) and (max-width: 1279px) {
+  .mu-tool:not(.mu-tool--plain) { min-width: 40px; justify-content: center; }
+  .mu-tool:not(.mu-tool--plain) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+@media (max-width: 760px), (max-height: 500px) {
+  body.museum {
+    --mu-top: calc(3.5rem + env(safe-area-inset-top) + var(--s-2)); /* under the compact bar */
+    --mu-row: 54px;                                                   /* the top row, and the folded drawer */
+    --mu-l: max(var(--s-3), env(safe-area-inset-left));
+    --mu-r: max(var(--s-3), env(safe-area-inset-right));
+    --mu-b: calc(var(--s-3) + env(safe-area-inset-bottom));
+    --mu-pad: 150px;                                                  /* walk pad: three 44px buttons with gaps and padding */
+    --mu-dock: calc(var(--mu-b) + 102px + var(--s-2));                /* above the bottom row */
+  }
+
+  /* One row: the mark, the links in a swipeable strip, Calm and the no-3D link */
+  .mu-bar {
+    --mu-bar-h: 3.5rem;
+    flex-wrap: nowrap; gap: var(--s-1);
+    min-height: calc(var(--mu-bar-h) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(var(--s-2), env(safe-area-inset-right)) 0 max(var(--s-2), env(safe-area-inset-left));
+  }
+  .mu-mark { flex: none; min-width: 44px; min-height: 44px; padding-inline: var(--s-1); }
+  .mu-mark span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mu-menu { display: inline-flex; flex: none; min-width: 44px; justify-content: center; order: 3; }
+  .mu-bar .mu-menu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .mu-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0;
+    flex-direction: column; gap: 0; padding: var(--s-2) max(var(--s-3), env(safe-area-inset-left)) var(--s-3);
+    background: var(--walnut-deep); border-bottom: 1px solid var(--gold);
+    box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.8);
+  }
+  .mu-bar[data-open] .mu-links { display: flex; }
+  .mu-bar[data-open] .mu-menu { background: var(--gold); color: var(--walnut-deep); border-color: var(--gold); }
+  .mu-links a { min-height: 48px; font-size: var(--t-base); border-bottom: 1px solid var(--gold-line); border-radius: 0; }
+  .mu-links a:last-child { border-bottom: 0; }
+  .mu-tools { margin-left: auto; }
+  .mu-links a, .mu-tool { min-height: 44px; padding: 0 var(--s-2); font-size: var(--t-sm); }
+  .mu-tools { flex: none; gap: var(--s-1); }
+  .mu-tool:not(.mu-tool--plain) { min-width: 44px; justify-content: center; }
+  .mu-tool:not(.mu-tool--plain) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .mu-tool--plain { font-size: var(--t-xs); padding-inline: var(--s-1); }
+  .mu-perfhint { top: auto; bottom: calc(var(--mu-dock) + var(--mu-row) + var(--s-2)); left: auto; right: var(--mu-r); width: min(16rem, calc(100vw - var(--mu-l) - var(--mu-r))); }
+
+  /* Top row, right: the minimap folded to hud.js's Map toggle, which stays under the thumb when the plan opens */
+  .mu-map { top: var(--mu-top); right: var(--mu-r); text-align: right; }
+
+  /* Bottom row, left: the walk pad, thumb-sized */
+  .mu-walk { left: var(--mu-l); bottom: var(--mu-b); grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); padding: 4px; }
+  .mu-tour { max-width: none; padding: 4px; }
+  .mu-tour__btn { min-width: 0; min-height: 48px; padding: 0 var(--s-3); font-size: var(--t-sm); }
+  .mu-tour__stop { min-width: 0; padding: 0 var(--s-1); }
+
+  /* Exhibit drawer: just above the bottom row; folded, it shows where you are and the area tabs */
+  .mu-list { left: var(--mu-l); right: var(--mu-r); bottom: var(--mu-dock); width: auto; }
+  .mu-list__head { gap: var(--s-2); padding: var(--s-1) var(--s-1) var(--s-1) var(--s-3); }
+  .mu-list[data-folded] .mu-list__head { border-bottom: 0; }
+  .mu-list[data-folded] .mu-items { display: none; }
+  .mu-here { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mu-tabs button { min-width: 44px; height: 44px; }
+  .mu-list__toggle {
+    display: grid; place-items: center; flex: none;
+    width: 44px; height: 44px; padding: 0;
+    border: 1px solid var(--gold-line); border-radius: var(--r-sign);
+    background: transparent; color: var(--gold-bright); cursor: pointer;
+  }
+  .mu-list__toggle::before { content: ""; width: 9px; height: 9px; border-left: 2px solid currentColor; border-top: 2px solid currentColor; transform: translateY(2px) rotate(45deg); }
+  .mu-list__toggle[aria-expanded="true"]::before { transform: translateY(-2px) rotate(-135deg); }
+  .mu-item { min-height: 48px; }
+
+  /* Black Box card: scrolls inside its space, and folds the drawer while it is up */
+  .mu-boxcard { overflow-y: auto; padding: var(--s-4); }
+  body:has(.mu-boxcard:not([hidden])) .mu-items { display: none; }
+  .mu-boxcard__close { width: 44px; height: 44px; top: var(--s-2); right: var(--s-2); }
+  .mu-boxcard__close::before, .mu-boxcard__close::after { left: 14px; top: 21px; }
+
+  /* Phone GPUs: re-blurring a live 3D canvas every frame under each glass panel is costly, and the
+     walnut glass is 90% opaque anyway, so the HUD drops the backdrop blur on phones */
+  :is(.mu-bar, .mu-map, .mu-list, .mu-walk, .mu-tour) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+  .mu-hint { display: none; }
+  .mu-card { align-items: center; overflow-y: auto; background: rgba(28, 19, 13, 0.9); padding: max(var(--gutter), env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) max(var(--gutter), env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left)); }
+  .mu-card__alt { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* Upright: the tour control fills the rest of the bottom row in two tiers, where you are over Back and Next.
+   The drawer spans the width above it; it and the open map take turns (js/museum-phone.js). */
+@media (max-width: 760px) {
+  .mu-tour {
+    left: calc(var(--mu-l) + var(--mu-pad) + var(--s-2)); right: var(--mu-r); bottom: var(--mu-b);
+    transform: none; height: 102px;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 4px;
+  }
+  .mu-tour__stop { grid-area: 1 / 1 / 2 / 3; max-width: none; }
+  .mu-tour__btn--prev { grid-area: 2 / 1; justify-content: center; }
+  .mu-tour__btn--next { grid-area: 2 / 2; justify-content: center; }
+  .mu-list:not([data-folded]) { max-height: min(40dvh, calc(100dvh - var(--mu-top) - var(--mu-row) - var(--s-2) - var(--mu-dock))); }
+  /* The open plan is wider than the Map toggle and would cover the progress card */
+  body:has(.mu-map.is-open) .mu-xp { visibility: hidden; }
+  .mu-boxcard {
+    left: var(--mu-l); right: var(--mu-r); width: auto;
+    bottom: calc(var(--mu-dock) + var(--mu-row) + var(--s-2));
+    max-height: calc(100dvh - var(--mu-top) - 2 * var(--mu-row) - 2 * var(--s-2) - var(--mu-dock));
+  }
+}
+
+/* Sideways (390px of height): the tour control sits bottom centre, held clear of the walk pad by equal
+   insets; the drawer stays on the left above the pad, the Black Box card on the right above the tour. */
+@media (max-height: 500px) and (min-width: 561px) {
+  .mu-tour {
+    left: calc(var(--mu-l) + var(--mu-pad) + var(--s-2)); right: calc(var(--mu-l) + var(--mu-pad) + var(--s-2)); bottom: var(--mu-b);
+    width: fit-content; height: auto; margin-inline: auto; transform: none;
+    display: flex;
+  }
+  .mu-tour__stop { flex: 1; max-width: 200px; }
+  .mu-list { right: auto; width: min(320px, 42vw); }
+  .mu-list:not([data-folded]) { max-height: calc(100dvh - var(--mu-top) - var(--mu-dock)); }
+  body:has(.mu-list:not([data-folded])) .mu-xp { visibility: hidden; }
+  .mu-map.is-open .mu-map__plan { width: min(200px, 60vw); }
+  .mu-boxcard {
+    left: auto; right: var(--mu-r); width: min(360px, 44vw);
+    bottom: calc(var(--mu-b) + 66px);
+    max-height: calc(100dvh - var(--mu-top) - var(--mu-b) - 66px - var(--s-2));
+  }
+  body:has(.mu-boxcard:not([hidden])) .mu-map { display: none; }
+  .mu-card__inner { padding-bottom: 0; }
+  .mu-card__wings { margin-bottom: var(--s-3); }
+  .mu-card__title { font-size: clamp(2.5rem, 13vh, 4.5rem); }
+  .mu-card__line { margin: var(--s-2) 0 var(--s-4); font-size: var(--t-md); max-width: 30ch; }
+  .mu-card__enter { min-height: 48px; }
+  .mu-card__load { margin-top: var(--s-2); }
+}

@@ -1,0 +1,487 @@
+/* Lobby: map hero, the Black Box, wing bands, audio guide, field trips, judges */
+
+/* ---------- Hero ---------- */
+.lobby-hero { padding-block: var(--s-7) var(--s-8); }
+.lobby-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: var(--s-7);
+  align-items: center;
+}
+/* The vw cap keeps the one-word title on a phone screen at large text sizes */
+.lobby-hero__title { font-size: clamp(min(3.25rem, 15vw), 1.6rem + 6.4vw, 7rem); font-weight: 900; letter-spacing: -0.055em; line-height: 0.88; }
+.lobby-hero__purpose {
+  margin-top: var(--s-4);
+  font-family: var(--font-sign);
+  font-style: normal;
+  font-size: var(--t-xl);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  max-width: 18ch;
+}
+.lobby-hero__note { margin-top: var(--s-5); max-width: 40ch; color: var(--ink-soft); }
+.lobby-hero__actions { margin-top: var(--s-6); }
+
+/* The map sits on a plinth-like sheet with pins on top */
+.lobby-map { margin: 0; }
+.lobby-map__frame {
+  position: relative;
+  border-radius: var(--r-paper);
+}
+.lobby-map__img { width: 100%; }
+.lobby-map__frame--plan {
+  background: var(--paper-lift);
+  box-shadow: var(--shadow-plinth);
+}
+.lobby-map__caption { margin-top: var(--s-4); font-size: var(--t-sm); color: var(--ink-faint); }
+
+.floorplan { width: 100%; height: auto; }
+.floorplan .fp-floor { fill: var(--paper); stroke: var(--ink); stroke-width: 6; }
+.floorplan .fp-wing { stroke: var(--ink); stroke-width: 4; fill-opacity: 0.22; }
+.floorplan .fp-w1 { fill: var(--wing-1); }
+.floorplan .fp-w2 { fill: var(--wing-2); }
+.floorplan .fp-w3 { fill: var(--wing-3); }
+.floorplan .fp-cells line { stroke: var(--ink); stroke-width: 1.5; opacity: 0.55; }
+.floorplan .fp-hall { fill: none; stroke: var(--rule-strong); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.floorplan .fp-box rect { fill: var(--ink); }
+.floorplan .fp-box line { stroke: var(--paper-lift); stroke-width: 2; opacity: 0.4; }
+.floorplan .fp-door { stroke: var(--paper); stroke-width: 10; }
+.floorplan .fp-walk { fill: none; stroke: var(--lamp); stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; }
+
+/* Pins: small sign plates that hang on the map */
+.map-pin {
+  position: absolute;
+  z-index: 2;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: stretch;
+  translate: -50% -100%;
+  background: var(--ink);
+  color: var(--paper-lift);
+  border-radius: var(--r-sign);
+  text-decoration: none;
+  box-shadow: var(--shadow-lift);
+  white-space: nowrap;
+}
+.map-pin::after {
+  /* the post that points to the spot */
+  content: "";
+  position: absolute;
+  left: 50%; top: 100%;
+  width: 2px; height: 0.875rem;
+  margin-left: -1px;
+  background: var(--ink);
+}
+.map-pin__num {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  padding: var(--s-2) var(--s-3);
+  background: var(--wing);
+  color: var(--wing-ink);
+  font-weight: 800;
+  border-radius: var(--r-sign) 0 0 var(--r-sign);
+}
+.map-pin__name {
+  display: grid;
+  padding: var(--s-1) var(--s-3) var(--s-1) var(--s-3);
+  font-weight: 600;
+  font-size: var(--t-sm);
+  line-height: 1.25;
+}
+.map-pin__name small { font-weight: 400; font-size: var(--t-xs); color: color-mix(in srgb, var(--paper-lift) 72%, transparent); }
+.map-pin { margin-top: -0.875rem; }
+.map-pin--box .map-pin__num { background: var(--paper-lift); }
+.map-pin__cube { width: 0.875rem; height: 0.875rem; background: var(--ink); border-radius: 1px; }
+
+.map-here {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3) var(--s-1) var(--s-1);
+  background: var(--lamp);
+  color: var(--ink);
+  border-radius: 999px;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.map-here__dot {
+  width: 0.75rem; height: 0.75rem;
+  border-radius: 50%;
+  background: var(--paper-lift);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+.lobby-map__legend { display: none; }
+
+@media (max-width: 960px) {
+  .lobby-hero__grid { grid-template-columns: 1fr; gap: var(--s-6); }
+}
+@media (max-width: 640px) {
+  .lobby-hero { padding-block: var(--s-6); }
+  .map-here { font-size: 0.6875rem; }
+}
+/* When the plates don't fit (a phone, a bigger text size, a wider reading font), they shrink to their
+   numbers and the legend under the map names them. js/pages/lobby.js measures and sets data-compact. */
+.lobby-map[data-compact] .lobby-map__legend {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lobby-map[data-compact] .lobby-map__legend .sign { text-decoration: none; font-size: var(--t-sm); }
+.lobby-map[data-compact] .lobby-map__legend .sign__num { min-width: 3rem; padding: var(--s-1) var(--s-3); font-size: var(--t-base); }
+.lobby-map[data-compact] .map-pin__name { display: none; }
+.lobby-map[data-compact] .map-pin__num { border-radius: var(--r-sign); min-width: 2.25rem; padding: var(--s-1) var(--s-2); }
+
+/* ---------- The Black Box ---------- */
+.lobby-box { padding-block: var(--s-8); border-block: 1px solid var(--rule); }
+.lobby-box__inner { display: grid; justify-items: center; }
+.lobby-box__head { text-align: center; }
+.lobby-box__status { margin-top: var(--s-2); font-weight: 600; color: var(--ink-soft); }
+
+.bbox-stage {
+  width: min(100%, 44rem);
+  margin-top: var(--s-7);
+}
+.bbox-stage--photo { width: min(100%, 34rem); margin-top: var(--s-5); }
+.bbox-photo {
+  width: 100%;
+  /* The render's studio background is near white: multiply turns it into the paper,
+     keeps the shadows, and the radial mask fades the frame edges away */
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 54%, #000 62%, transparent 100%);
+          mask-image: radial-gradient(ellipse 50% 50% at 50% 54%, #000 62%, transparent 100%);
+}
+
+.bbox {
+  --shade: color-mix(in srgb, var(--ink) 82%, var(--paper-lift));
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-inline: auto;
+}
+.bbox__top {
+  /* the top face, seen from just above */
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 16%;
+  background: var(--shade);
+  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+}
+.bbox__lid {
+  position: absolute;
+  left: 0; right: 0; top: 16%;
+  height: 18%;
+  background: var(--ink);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper-lift) 12%, transparent);
+}
+.bbox__body {
+  position: absolute;
+  left: 0; right: 0; top: calc(34% + 3px);
+  bottom: 5%;
+  background: var(--ink);
+  box-shadow: var(--shadow-plinth);
+}
+.bbox__body::before {
+  /* the seam under the lid */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -3px;
+  height: 3px;
+  background: var(--shade);
+}
+.bbox__feet::before, .bbox__feet::after {
+  content: "";
+  position: absolute;
+  bottom: 1%;
+  width: 9%; height: 5%;
+  background: var(--ink);
+}
+.bbox__feet::before { left: 5%; }
+.bbox__feet::after { right: 5%; }
+
+/* Latches straddle the seam at one sixth, one half and five sixths */
+.latch {
+  position: absolute;
+  top: 26%;
+  width: 9%;
+  aspect-ratio: 3 / 5;
+  translate: -50% 0;
+}
+.latch[data-wing="1"] { left: calc(100% / 6); }
+.latch[data-wing="2"] { left: 50%; }
+.latch[data-wing="3"] { left: calc(500% / 6); }
+.latch__plate {
+  position: absolute;
+  left: 10%; right: 10%; bottom: 0;
+  height: 48%;
+  border-radius: 3px;
+  background: var(--shade);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--paper-lift) 14%, transparent);
+}
+.latch__plate::after {
+  /* keyhole */
+  content: "";
+  position: absolute;
+  left: 50%; top: 52%;
+  width: 18%; aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.latch__hasp {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 70%;
+  border-radius: 3px 3px 8px 8px;
+  background: var(--paper-deep);
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--ink) 25%, transparent);
+  transform-origin: 50% 8%;
+}
+.latch__hasp::after {
+  /* the slot the staple goes through */
+  content: "";
+  position: absolute;
+  left: 32%; right: 32%; bottom: 14%;
+  height: 16%;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.latch[data-open] .latch__hasp {
+  transform: rotate(180deg);
+  background: var(--wing);
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--ink) 25%, transparent);
+}
+.latch[data-open] .latch__plate { box-shadow: inset 0 0 0 2px var(--wing); }
+
+/* All three open: the lid lifts and lamp light shows through */
+.bbox[data-open] .bbox__top,
+.bbox[data-open] .bbox__lid { translate: 0 -9%; rotate: -2.5deg; transform-origin: 0 100%; }
+.bbox[data-open] .latch { top: 17%; }
+.bbox[data-open] .bbox__body::before { background: var(--lamp); height: 9px; top: -9px; }
+
+.latch-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, 44rem);
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.latch-list__item { display: grid; gap: var(--s-1); padding-inline: var(--s-2); justify-items: center; }
+.latch-list__state {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+.latch-list__state::before {
+  content: "";
+  width: 0.75rem; height: 0.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--rule-strong);
+}
+.latch-list__item[data-open] .latch-list__state::before { background: var(--wing); border-color: var(--wing); }
+.latch-list__item a { font-family: var(--font-wall); font-size: var(--t-base); }
+
+.lobby-box__copy { margin-top: var(--s-6); max-width: 46ch; }
+.lobby-box__actions { margin-top: var(--s-5); }
+
+@media (max-width: 560px) {
+  .latch-list { grid-template-columns: 1fr; gap: var(--s-3); text-align: left; }
+  .latch-list__item { justify-items: start; }
+}
+
+/* ---------- Wing bands ---------- */
+.lobby-wing { padding-block: var(--s-8); }
+.lobby-wing__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  gap: var(--s-6);
+  align-items: center;
+}
+.lobby-wing__numeral {
+  /* Carved in gold like the wing page's numeral, not a heavy sans slab */
+  font-family: var(--font-carve);
+  font-size: clamp(3.5rem, 2rem + 5vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+  text-shadow: 0 -2px 0 rgba(0, 0, 0, 0.35);
+}
+.lobby-wing__head .headline { margin-top: var(--s-3); }
+.lobby-wing__intro {
+  margin-top: var(--s-4);
+  max-width: 48ch;
+  font-family: var(--font-wall);
+  font-size: var(--t-md);
+  line-height: 1.5;
+}
+.lobby-wing__ticket { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-5); font-size: var(--t-sm); font-weight: 600; }
+.lobby-wing__ticket .punches { margin: 0; }
+.lobby-wing .btn-row { margin-top: var(--s-5); }
+.lobby-wing__walk { background: var(--paper-lift); border-color: var(--paper-lift); color: var(--ink); }
+.lobby-wing__walk:hover { background: var(--paper); }
+.lobby-wing__object img {
+  width: 100%;
+  /* The render carries its own shadow plane; fade its square edges into the wing color */
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 55%, #000 58%, transparent 100%);
+          mask-image: radial-gradient(ellipse 50% 50% at 50% 55%, #000 58%, transparent 100%);
+}
+
+/* On a wing band, the wing color is the floor, so punches and sign numbers switch to paper */
+.band .punch { border-color: color-mix(in srgb, var(--paper-lift) 50%, transparent); color: color-mix(in srgb, var(--paper-lift) 78%, transparent); }
+.band .punch[data-done] { background: var(--paper-lift); color: var(--wing); }
+
+.lobby-signs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+  margin: var(--s-7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lobby-signs__escape { grid-column: 1 / -1; }
+.lobby-sign { display: grid; width: 100%; height: 100%; text-decoration: none; }
+.lobby-sign .sign__num { background: var(--paper-lift); color: var(--wing); font-size: var(--t-base); min-width: 4.5rem; }
+.lobby-sign .sign__text { padding-block: var(--s-3); }
+.lobby-sign .sign__text small { margin-top: 2px; }
+.lobby-sign:hover .sign__text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.lobby-sign[data-done] .sign__num { background: var(--lamp); color: var(--ink); }
+.lobby-sign--escape { background: var(--paper-lift); color: var(--ink); }
+.lobby-sign--escape .sign__num { background: var(--ink); color: var(--paper-lift); }
+.lobby-sign--escape .sign__text small { color: var(--ink-soft); }
+.lobby-sign--escape[data-done] .sign__num { background: var(--wing); color: var(--wing-ink); }
+
+@media (max-width: 900px) {
+  .lobby-wing__grid { grid-template-columns: 1fr; }
+  .lobby-wing__object { max-width: 16rem; order: -1; justify-self: end; margin-bottom: calc(var(--s-7) * -1); }
+  .lobby-signs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .lobby-wing { padding-block: var(--s-7); }
+  .lobby-signs { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-6); }
+  .lobby-wing__object { max-width: 11rem; }
+}
+
+/* ---------- Hall of Failures: object labels on a wall, one row per year ---------- */
+.lobby-failures__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-7); }
+.lobby-failures__intro { max-width: 52ch; color: var(--ink-soft); }
+
+.failure-year {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--s-5);
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--rule);
+}
+.failure-year__num {
+  align-self: start;
+  position: sticky;
+  top: 4.5rem;
+  font-family: var(--font-sign);
+  font-size: var(--t-xl);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: lining-nums;
+}
+.failure-year__labels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A label is a small mounted plaque: title, what happened, the lesson, the credit line */
+.failure {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  background: var(--paper-lift);
+  border-radius: var(--r-sign);
+  box-shadow: 0 1px 0 var(--rule-strong);
+}
+.failure__title { font-family: var(--font-sign); font-size: var(--t-md); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.failure__what { font-size: var(--t-sm); line-height: 1.55; color: var(--ink-soft); max-width: 48ch; }
+.failure__lesson {
+  font-family: var(--font-wall);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.45;
+  max-width: 40ch;
+}
+.failure__lesson::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  margin-bottom: var(--s-3);
+  border-top: 2px solid var(--ink);
+}
+.failure__source { font-size: var(--t-xs); line-height: 1.45; color: var(--ink-faint); overflow-wrap: anywhere; }
+.failure__source a { color: var(--ink-soft); }
+
+@media (max-width: 640px) {
+  .failure-year { grid-template-columns: 1fr; gap: var(--s-3); }
+  .failure-year__num { position: static; }
+  .failure { padding: var(--s-4); }
+}
+
+/* ---------- Audio guide, field trips, judges ---------- */
+.lobby-guide { padding-bottom: var(--s-7); }
+.lobby-guide__inner { display: grid; gap: var(--s-3); justify-items: start; max-width: 46rem; }
+.lobby-guide__text { color: var(--ink-soft); }
+.lobby-guide__script { margin-top: var(--s-2); font-size: var(--t-sm); }
+.lobby-guide__script summary { cursor: pointer; font-weight: 600; }
+.lobby-guide__script p { margin-top: var(--s-3); font-family: var(--font-wall); font-size: var(--t-base); line-height: 1.6; max-width: var(--measure); color: var(--ink-soft); }
+.lobby-guide [data-guide][aria-pressed="true"] { background: var(--ink); color: var(--paper-lift); }
+
+.lobby-trip { padding-top: 0; }
+.lobby-trip__pass {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-5) var(--s-7);
+  align-items: end;
+  padding: var(--s-6);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-paper);
+}
+.lobby-trip__text { margin-top: var(--s-3); max-width: 52ch; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .lobby-trip__pass { grid-template-columns: 1fr; padding: var(--s-5); }
+}
+
+.lobby-judges {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-sm);
+  color: var(--ink-soft);
+}
+.lobby-judges__title { font-family: var(--font-sign); font-size: var(--t-sm); font-weight: 700; color: var(--ink); }
+.lobby-judges__text { margin-top: var(--s-2); max-width: 70ch; }
+.lobby-route {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin: var(--s-3) 0 0;
+  padding-left: 1.25em;
+}
+.lobby-route li { padding-left: var(--s-1); }
+.lobby-route li::marker { font-weight: 700; color: var(--ink); }
+
+/* ---------- Phones: thumb-sized map plates and latch links ---------- */
+@media (max-width: 640px), (pointer: coarse) {
+  .map-pin__num { min-width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; }
+  .latch-list__item > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}

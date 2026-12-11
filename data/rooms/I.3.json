@@ -1,0 +1,128 @@
+{
+  "id": "I.3",
+  "wing": 1,
+  "title": "The neuron",
+  "render": "img/rooms/I.3.webp",
+  "wallColor": "#D9CAAA",
+  "hook": "What is one artificial neuron really doing?",
+  "predict": {
+    "q": "An artificial neuron gets three yes-or-no clues about an animal. What does it do with them?",
+    "options": [
+      "Looks the animal up in a picture library",
+      "Multiplies each clue by a weight, adds them up, and checks if the total is big enough",
+      "Sends the clues to a person who decides",
+      "Says yes whenever all three clues are there"
+    ],
+    "answer": 1
+  },
+  "wallText": [
+    "An artificial neuron is a tiny piece of math, loosely based on a brain cell, that decides whether to fire.",
+    "Each input has a <strong>weight</strong>: positive pushes toward yes, negative toward no. The neuron adds them up with a <strong>bias</strong> and fires if the total is above zero.",
+    "Training nudges the weights until the answers come out right. Big models have billions of them."
+  ],
+  "widget": {
+    "type": "sliders",
+    "config": {
+      "task": "Turn the \"It barks\" weight down until the neuron stops calling this furry, whiskered, barking dog a cat.",
+      "model": "neuron",
+      "inputs": [
+        {
+          "id": "w1",
+          "label": "It has fur",
+          "value": 1
+        },
+        {
+          "id": "w2",
+          "label": "It has whiskers",
+          "value": 1
+        },
+        {
+          "id": "w3",
+          "label": "It barks",
+          "value": 1
+        }
+      ],
+      "knobs": [
+        {
+          "id": "w1",
+          "label": "Weight: it has fur",
+          "min": -3,
+          "max": 3,
+          "step": 0.5,
+          "value": 1,
+          "unit": ""
+        },
+        {
+          "id": "w2",
+          "label": "Weight: it has whiskers",
+          "min": -3,
+          "max": 3,
+          "step": 0.5,
+          "value": 1,
+          "unit": ""
+        },
+        {
+          "id": "w3",
+          "label": "Weight: it barks",
+          "min": -3,
+          "max": 3,
+          "step": 0.5,
+          "value": 1,
+          "unit": ""
+        },
+        {
+          "id": "bias",
+          "label": "Bias",
+          "min": -3,
+          "max": 3,
+          "step": 0.5,
+          "value": 0,
+          "unit": ""
+        }
+      ],
+      "threshold": 0,
+      "labels": {
+        "on": "Cat",
+        "off": "Not a cat"
+      },
+      "goal": {
+        "knob": "w3",
+        "min": -3,
+        "max": -2,
+        "fires": false
+      }
+    }
+  },
+  "check": {
+    "q": "During training, a neuron keeps calling dogs \"cat.\" What does training change to fix it?",
+    "options": [
+      "The photos of the dogs",
+      "The weights and the bias",
+      "The word \"Cat\" on the label",
+      "The number of animals in the world"
+    ],
+    "answer": 1,
+    "why": "Learning means adjusting weights and bias. A strong negative weight on \"barks\" counts barking as evidence against a cat."
+  },
+  "card": {
+    "title": "Weights",
+    "back": "A neuron weighs each input, adds them up and fires if the total is high enough."
+  },
+  "sources": [
+    {
+      "title": "Neural networks",
+      "publisher": "3Blue1Brown",
+      "url": "https://www.3blue1brown.com/topics/neural-networks"
+    },
+    {
+      "title": "Machine Learning Crash Course: Neural networks",
+      "publisher": "Google for Developers",
+      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks"
+    },
+    {
+      "title": "The perceptron: A probabilistic model for information storage and organization in the brain",
+      "publisher": "Frank Rosenblatt, Psychological Review",
+      "year": 1958
+    }
+  ]
+}
