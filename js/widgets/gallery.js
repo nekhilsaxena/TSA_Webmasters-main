@@ -211,3 +211,6 @@ function build(el, data, config, ctx) {
   el.replaceChildren(root);
   return () => { if (dialog.open) dialog.close(); };
 }
+
+// js/widgets/gallery.js: The Tool Gallery reads data/tools.json through the room file.
+// Keep this in sync with data/museum.json when a room moves.
