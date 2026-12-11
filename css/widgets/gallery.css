@@ -253,3 +253,6 @@
 @media (max-width: 720px), (pointer: coarse) {
   .gallery-chip { min-height: 2.75rem; }
 }
+
+/* css/widgets/gallery.css: The gallery is a room file, so the panel runs it unchanged. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
