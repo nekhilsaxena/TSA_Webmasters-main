@@ -253,3 +253,6 @@
 @media (max-width: 720px), (pointer: coarse) {
   .wing-hero__crumb { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: var(--s-4); }
 }
+
+/* css/pages/wing.css: Locked rooms stay visible with their hook line. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
