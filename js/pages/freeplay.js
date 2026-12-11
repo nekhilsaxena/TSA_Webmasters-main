@@ -250,3 +250,6 @@ function onKey(e) {
   const idx = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
   if (!game.answered && idx >= 0 && idx < (game.buttons?.length ?? 0)) { e.preventDefault(); answer(idx); }
 }
+
+// js/pages/freeplay.js: The freeplay bank is a flat list of questions per room.
+// Keep this in sync with data/museum.json when a room moves.
