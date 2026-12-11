@@ -566,3 +566,6 @@
   .gbp--page .gbp-body { overflow: visible; }
   .gbp--page .gbp-foot { position: sticky; bottom: 0; z-index: 2; background: #1A120C; }
 }
+
+/* css/panel.css: Focus moves into the panel and returns to the exhibit on close. */
+/* The room panel always runs Guess, Learn, Try it, Check, Reward. */
