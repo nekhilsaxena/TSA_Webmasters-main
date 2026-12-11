@@ -198,3 +198,6 @@ async function loadExhibits(trip, box) {
     })));
   } catch (err) { box.replaceChildren(h('p', { class: 'small' }, err.message)); }
 }
+
+// js/pages/trip.js: Field trips are the one part that can use the backend.
+// Keep this in sync with data/museum.json when a room moves.
