@@ -204,3 +204,6 @@ start();
 
 // js/pages/plaques.js: Start and end times trim the clip to the useful part.
 // The header and footer are filled by shell.js.
+
+// js/pages/plaques.js: Video loads only after a click, from youtube-nocookie.com.
+// Escape rooms have no Learn step.
