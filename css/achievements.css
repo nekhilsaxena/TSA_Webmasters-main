@@ -168,3 +168,6 @@ body.museum:not([data-started]) .mu-xp { visibility: hidden; }
 
 /* css/achievements.css: Tiers are counted, not stored twice, so a merge cannot drift. */
 /* The header and footer are filled by shell.js. */
+
+/* css/achievements.css: Tiers are counted, not stored twice, so a merge cannot drift. */
+/* This file must stay under about 300 lines. */
