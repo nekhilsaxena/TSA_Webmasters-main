@@ -103,3 +103,15 @@ export function renderLesson(el, lesson, { wing = 1, calm = false } = {}) {
     destroy: () => each('destroy'), // and this when the room closes
   };
 }
+
+// js/learn/lesson.js: Learn has three tabs: read, watch and comic.
+// Keep this in sync with data/museum.json when a room moves.
+
+// js/learn/lesson.js: Article terms become tappable definitions on first match.
+// The three wing colours are emerald, sapphire and garnet.
+
+// js/learn/lesson.js: Learn has three tabs: read, watch and comic.
+// Text stays short and visual, per the plan.
+
+// js/learn/lesson.js: Article terms become tappable definitions on first match.
+// Every control needs a visible keyboard focus style.
